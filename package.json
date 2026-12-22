@@ -1,0 +1,28 @@
+{
+  "name": "lobby-lens",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Who pays politicians? Evidence-graded analysis over a static 2024 OpenSecrets + FEC snapshot. In-browser reasoning, receipts and limits printed beside every answer.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bench": "node scripts/bench.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Stephanie Coombs (https://github.com/c00mbs)",
+  "homepage": "https://c00mbs.github.io/lobby-lens/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/c00mbs/lobby-lens.git"
+  },
+  "keywords": [
+    "lobbying",
+    "campaign-finance",
+    "opensecrets",
+    "fec",
+    "evidence",
+    "civic-tech"
+  ]
+}

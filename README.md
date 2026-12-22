@@ -62,13 +62,29 @@ Always verify a consequential claim against the primary filing before relying on
 
 ## 🛠️ How it works
 
-This repository is a single, self-contained page — [`index.html`](index.html) — published with **GitHub Pages** from the `main` branch (root folder). No build step: open the live link and it runs.
+The app is a single, self-contained page — [`index.html`](index.html) —
+published with **GitHub Pages** from the `main` branch (root folder).
+No build step: open the live link and it runs.
+
+The analyst's rules are also implemented as a tested, dependency-free core:
 
 ```text
 c00mbs/lobby-lens
-├── index.html   ← the entire Lobby Lens app
-└── README.md    ← you are here
+├── index.html            ← the entire Lobby Lens app (static 2024 snapshot)
+├── src/evidence.mjs      ← exact match · share arithmetic · HHI · evidence grades · refusal
+├── test/                 ← evidence-core + page-invariant tests (node --test)
+├── scripts/bench.mjs     ← honest micro-benchmark of the core
+└── docs/                 ← METHODOLOGY.md · DATA_SOURCES.md
 ```
+
+```bash
+npm test        # zero dependencies
+npm run bench
+```
+
+Honest scope: this public build reasons in-browser over the loaded 2024
+OpenSecrets + FEC snapshot. It is not a live LLM and does not fetch live
+filings; when the snapshot cannot confirm something, it says so.
 
 ## 💙 Why it exists
 
