@@ -22,7 +22,7 @@
 
 | | What you can do |
 |---|---|
-| 🔎 **Search the money map** | Search a politician, company, or issue — or ask the AI analyst directly. |
+| 🔎 **Search the money map** | Search a politician, company, or issue — or ask the rules-based investigative analyst directly. |
 | 🏛️ **Politicians** | New Jersey delegation files with donors and committees: who funds whom. |
 | 💵 **Money** | The top 20 lobbying spenders, industry totals, and each spender's influence read. |
 | 📈 **Trades** | Disclosed congressional stock trades, traced against the public record. |
@@ -32,7 +32,7 @@
 | 🎯 **Your Washington exposure** | A heuristic score for how much of your business sits inside a rule someone else is paying to shape. |
 | 🏙️ **Federal + Trenton** | From $4.4B in 2024 federal lobbying to New Jersey's state-capital money. |
 
-## 🤖 The AI analyst — deliberate by design
+## 🔎 The rules-based investigative analyst — deliberate by design
 
 > **Ask where the money is going. Get the receipts — and the limit.**
 
@@ -88,6 +88,7 @@ npm test          # zero dependencies
 npm run bench
 npm run eval      # labeled conformance evaluation; fails on any regression
 npm run analysis  # reproducible descriptive analysis over the fictional sample
+npm run eval:chains # Evidence Chain conformance cases (fictional; regression guard)
 ```
 
 ### Measured results — and what they do not mean
@@ -106,9 +107,33 @@ npm run analysis  # reproducible descriptive analysis over the fictional sample
   to the loaded snapshot, and the doc names its artifacts (e.g. the small-n
   HHI floor) beside the numbers.
 
-Honest scope: this public build reasons in-browser over the loaded 2024
-OpenSecrets + FEC snapshot. It is not a live LLM and does not fetch live
-filings; when the snapshot cannot confirm something, it says so.
+Honest scope: the default analyst is rules-based and reasons in-browser over
+the loaded 2024 OpenSecrets + FEC snapshot. It is not a live LLM and does not
+fetch live filings; when the snapshot cannot confirm something, it says so.
+
+## ⛓️ Evidence Chains
+
+Money → Access → Policy → Action → Assessment. A link is "documented" only
+with a summary **and** a source-record id, otherwise it downgrades
+automatically. Causal language is rejected in code; `provesInfluence` is
+always false. A complete chain justifies scrutiny — never a conclusion.
+See [docs/EVIDENCE_CHAINS.md](docs/EVIDENCE_CHAINS.md),
+[docs/FRESHNESS_AND_COVERAGE.md](docs/FRESHNESS_AND_COVERAGE.md),
+[docs/CORRECTIONS_AND_LEGAL.md](docs/CORRECTIONS_AND_LEGAL.md), and
+[docs/TRADE_RANGES.md](docs/TRADE_RANGES.md). Source records with retrieval
+dates and reproducible calculations live in
+[data/source-registry.json](data/source-registry.json).
+
+## 🧠 Optional on-device AI — $0, no signup, off by default
+
+Behind an explicit opt-in button (download size disclosed first), the browser
+can load an open MiniLM embedding model via Transformers.js and rank source
+records by meaning, entirely on-device: no key, no account, no spend, nothing
+leaves the device. A larger on-device language model is never downloaded
+without its own separate opt-in. Model output, where used, must pass the
+citation verifier — uncited numbers and unknown citations are rejected.
+Architecture and free-tier fallbacks: [docs/NO_SPEND_AI.md](docs/NO_SPEND_AI.md).
+Analyst labeling rules: [docs/ANALYST_HONESTY.md](docs/ANALYST_HONESTY.md).
 
 ## 💙 Why it exists
 

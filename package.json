@@ -1,14 +1,15 @@
 {
   "name": "lobby-lens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Who pays politicians? Evidence-graded analysis over a static 2024 OpenSecrets + FEC snapshot. In-browser reasoning, receipts and limits printed beside every answer.",
+  "description": "Who pays politicians? Evidence Chains and a rules-based investigative analyst over a static 2024 OpenSecrets + FEC snapshot, with optional on-device AI behind explicit opt-in. Receipts and limits printed beside every answer.",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "bench": "node scripts/bench.mjs",
     "eval": "node scripts/eval.mjs",
-    "analysis": "node scripts/analysis.mjs"
+    "analysis": "node scripts/analysis.mjs",
+    "eval:chains": "node scripts/eval-chains.mjs"
   },
   "engines": {
     "node": ">=20"
