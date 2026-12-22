@@ -75,12 +75,21 @@ c00mbs/lobby-lens
 ├── src/analysis.mjs      ← share distribution · Gini · concentration · anomaly flags
 ├── src/eval.mjs          ← precision/recall/refusal/confusion over the labeled set
 ├── src/config.mjs        ← validated analysis parameters (no secrets — nothing to authenticate)
+├── src/evidence-chain.mjs ← Money→Access→Policy→Action→Assessment, downgrade rules
+├── src/analyst.mjs       ← analyst labels, refusal rules, model-answer citation verifier
+├── src/ai-router.mjs     ← opt-in on-device model routing ($0, off by default)
+├── src/browser-ai.mjs    ← in-browser embedding ranking behind explicit opt-in
+├── src/source-record.mjs ← source records with retrieval dates
+├── src/trade-range.mjs   ← disclosed trade-range parsing, garbage refused
+├── src/pipeline-guards.mjs ← cache diffs, stale-vs-broken, last-good snapshot gate
 ├── eval/cases.json       ← 52 labeled cases over fictional records (see limits below)
+├── eval/evidence-chain-cases.json ← 14 chain conformance cases (fictional)
 ├── data/sample-spenders.json ← fictional sample for the reproducible analysis pipeline
+├── data/source-registry.json ← source records; freshness/cache manifests beside it
 ├── config.example.json   ← copy to config.json to tune thresholds (docs/CONFIGURATION.md)
-├── test/                 ← core + analysis/eval/config + page-invariant tests (node --test)
-├── scripts/              ← bench.mjs · eval.mjs · analysis.mjs
-└── docs/                 ← METHODOLOGY · DATA_SOURCES · CONFIGURATION · EVAL_RESULTS · ANALYSIS_RESULTS
+├── test/                 ← 51 tests: core, chains, analyst, pipeline guards, page invariants
+├── scripts/              ← bench · eval · eval-chains · analysis · refresh
+└── docs/                 ← METHODOLOGY · DATA_SOURCES · EVIDENCE_CHAINS · PIPELINE_GUARDS · …
 ```
 
 ```bash
