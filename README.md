@@ -1,0 +1,87 @@
+<div align="center">
+
+# 🔵 LOBBY LENS
+
+## Who Pays Politicians?
+
+**Follow the check. Then read the law.**
+
+[![Live site](https://img.shields.io/badge/▶_OPEN_THE_LIVE_SITE-0B3D91?style=for-the-badge)](https://c00mbs.github.io/lobby-lens/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-main_%2F_root-1565C0?style=for-the-badge&logo=github&logoColor=white)](https://c00mbs.github.io/lobby-lens/)
+[![Public data](https://img.shields.io/badge/2024_filings-OpenSecrets_%2B_FEC-42A5F5?style=for-the-badge)](#sources)
+
+### 🌐 **Live:** [c00mbs.github.io/lobby-lens](https://c00mbs.github.io/lobby-lens/)
+
+</div>
+
+---
+
+> **Politicians are not paid one way. They are surrounded three ways** — lobbyists paid to talk to them, campaign money paid to elect them, and outside money paid to surround a race. Lobby Lens separates the three checks, shows the receipts, and prints what the evidence does *not* prove beside what it does.
+
+## ✨ Features
+
+| | What you can do |
+|---|---|
+| 🔎 **Search the money map** | Search a politician, company, or issue — or ask the AI analyst directly. |
+| 🏛️ **Politicians** | New Jersey delegation files with donors and committees: who funds whom. |
+| 💵 **Money** | The top 20 lobbying spenders, industry totals, and each spender's influence read. |
+| 📈 **Trades** | Disclosed congressional stock trades, traced against the public record. |
+| 🔔 **Alerts** | A watchlist with tripwires for when the money moves. |
+| 🧭 **The three checks** | **Pay to talk** (lobbying) · **Pay to elect** (campaigns & PACs) · **Pay to surround** (outside & dark money) — same Capitol, different receipt. |
+| 📡 **Signals** | Concentration, clusters, spikes, blind spots, and the revolving door, computed from the filings. |
+| 🎯 **Your Washington exposure** | A heuristic score for how much of your business sits inside a rule someone else is paying to shape. |
+| 🏙️ **Federal + Trenton** | From $4.4B in 2024 federal lobbying to New Jersey's state-capital money. |
+
+## 🤖 The AI analyst — deliberate by design
+
+> **Ask where the money is going. Get the receipts — and the limit.**
+
+This analyst is deliberately narrow. It answers **only from the 2024 filing data loaded on the page**. If those filings cannot confirm something, it says so instead of guessing.
+
+1. **Match exactly** — a named spender, politician, or issue first; no fuzzy leap to a conclusion.
+2. **Show the arithmetic** — every share, ratio, and per-day figure displays its denominator.
+3. **Cite the filing** — source and cycle on every answer.
+4. **State the limit** — what it does not prove is printed beside what it does.
+
+And the hard lines it never crosses:
+
+- **Correlation is not corruption.** Money, issue, and timing in public filings do not, by themselves, prove any single vote, contract, bribe, or bargain.
+- **No mind-reading.** It does not claim to know a donor's or a politician's private motives.
+- **No legal conclusions.** Nothing here is legal advice or a finding that anyone broke the law.
+- **Data has edges.** Filings arrive on reporting schedules, get amended, and sometimes lag; $1B+ in dark money cannot be named at all. The disclosed map is real — and incomplete by design.
+- **Uncertainty stays visible.** Where the record is thin or missing, the answer says that plainly instead of filling the gap with confidence.
+
+## 📚 Sources
+
+Built on public records, principally the **2024 filings** from:
+
+- **[OpenSecrets](https://www.opensecrets.org/)** — lobbying and campaign-finance data compiled from official disclosures.
+- **[Federal Election Commission (FEC)](https://www.fec.gov/)** — the official source for federal campaign-finance filings.
+
+Always verify a consequential claim against the primary filing before relying on it.
+
+## 🛠️ How it works
+
+This repository is a single, self-contained page — [`index.html`](index.html) — published with **GitHub Pages** from the `main` branch (root folder). No build step: open the live link and it runs.
+
+```text
+c00mbs/lobby-lens
+├── index.html   ← the entire Lobby Lens app
+└── README.md    ← you are here
+```
+
+## 💙 Why it exists
+
+Lobbying is legal. Disclosure is public. And yet the record sits scattered across filings few people have time to read. Lobby Lens exists to make the money legible — boldly, in blue, and without overstating what the evidence shows.
+
+**Follow the money. Read the record. Judge for yourself.**
+
+---
+
+<div align="right">
+
+*Built and signed by*
+
+### 𝒮𝓉𝑒𝓅𝒽𝒶𝓃𝒾𝑒
+
+</div>
