@@ -14,3 +14,7 @@ jobs:
         run: node --test test/*.test.mjs
       - name: Benchmark smoke run
         run: node scripts/bench.mjs
+      - name: Labeled evaluation set (fails on any conformance regression)
+        run: node scripts/eval.mjs
+      - name: Reproducible analysis pipeline smoke run (fictional sample)
+        run: node scripts/analysis.mjs
