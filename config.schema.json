@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lobby Lens example configuration",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "_comment": {
+      "type": "string"
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "anomalyZThreshold": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "topN": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1
+        },
+        "yoyChangeThresholdPct": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "hhiBands": {
+      "type": "object",
+      "properties": {
+        "highlyConcentratedAbove": {
+          "type": "number"
+        },
+        "unconcentratedBelow": {
+          "type": "number"
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100
+        }
+      }
+    }
+  }
+}

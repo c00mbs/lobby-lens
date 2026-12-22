@@ -172,3 +172,12 @@ Lobbying is legal. Disclosure is public. And yet the record sits scattered acros
 ### 𝒮𝓉𝑒𝓅𝒽𝒶𝓃𝒾𝑒
 
 </div>
+
+## Releases, packages & container
+
+- **Live demo:** [c00mbs.github.io/lobby-lens](https://c00mbs.github.io/lobby-lens/) — static 2024 OpenSecrets + FEC snapshot, no build step, no account.
+- **Releases:** [github.com/c00mbs/lobby-lens/releases](https://github.com/c00mbs/lobby-lens/releases) — version history in [`CHANGELOG.md`](CHANGELOG.md) (current `package.json` version 0.3.0). No GitHub Release has been published yet; the tag-driven release workflow ready to land is in [`docs/RELEASING.md`](docs/RELEASING.md).
+- **Package:** intentionally `private: true` and zero-dependency (`package-lock.json` pins an empty dependency tree; `npm ci` installs nothing). There is nothing to publish to npm — the page and the tested core are the product.
+- **Container:** `docker build -t lobby-lens . && docker run --rm -p 8080:80 lobby-lens`, or `docker compose up`. The image serves only the self-contained `index.html`. The tag-driven GHCR publish workflow ready to land is in [`docs/RELEASING.md`](docs/RELEASING.md).
+- **Config:** [`config.example.json`](config.example.json) (schema: [`config.schema.json`](config.schema.json); guide: [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md)). No secrets or API keys exist to configure — the public build calls no model and fetches no live filings. `config.json` and `.env*` are git-ignored.
+- **Quantified snapshot:** 51 tests, 52 labeled eval cases (46.4% refusal rate by design), 14 evidence-chain conformance cases, 24 fictional analysis records — method, measured results, and limits in [`docs/EVAL_RESULTS.md`](docs/EVAL_RESULTS.md) and [`docs/ANALYSIS_RESULTS.md`](docs/ANALYSIS_RESULTS.md). Benchmarks: `npm run bench` (this machine's numbers only; fictional fixture, not filing data).

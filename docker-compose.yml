@@ -1,0 +1,6 @@
+services:
+  lobby-lens:
+    build: .
+    image: lobby-lens:local
+    ports:
+      - "8080:80"

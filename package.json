@@ -28,5 +28,8 @@
     "fec",
     "evidence",
     "civic-tech"
-  ]
+  ],
+  "bugs": {
+    "url": "https://github.com/c00mbs/lobby-lens/issues"
+  }
 }
