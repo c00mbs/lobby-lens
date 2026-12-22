@@ -1,0 +1,49 @@
+{
+  "note": "Last-good baseline seeded Dec 22, 2026 from data/source-registry.json (2024 snapshot, built Dec 21, 2026). Rows are source records, not filing rows; the refresh gate swaps this only for a candidate passing row-count/date sanity. On refusal nothing is written and this stays live.",
+  "seededAt": "2026-12-22",
+  "newestDate": "2026-12-21",
+  "rows": [
+    {
+      "id": "opensecrets-lobbying-record-2024",
+      "date": "2026-12-21",
+      "publisher": "OpenSecrets",
+      "cycle": "2024"
+    },
+    {
+      "id": "opensecrets-top-clients-2024",
+      "date": "2026-12-21",
+      "publisher": "OpenSecrets",
+      "cycle": "2024"
+    },
+    {
+      "id": "fec-24month-2023-2024",
+      "date": "2026-12-21",
+      "publisher": "Federal Election Commission",
+      "cycle": "2023-24"
+    },
+    {
+      "id": "opensecrets-outside-spending-2024",
+      "date": "2026-12-21",
+      "publisher": "OpenSecrets",
+      "cycle": "2024"
+    },
+    {
+      "id": "house-clerk-ptr-20026314",
+      "date": "2026-12-21",
+      "publisher": "House Clerk",
+      "cycle": "2024"
+    },
+    {
+      "id": "nj-elec-lobbying-2024",
+      "date": "2026-12-21",
+      "publisher": "NJ Election Law Enforcement Commission",
+      "cycle": "2024"
+    },
+    {
+      "id": "capitol-trades-2024",
+      "date": "2026-12-21",
+      "publisher": "Capitol Trades via Motley Fool",
+      "cycle": "2024"
+    }
+  ]
+}

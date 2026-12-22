@@ -1,0 +1,44 @@
+[
+  {
+    "sourceId": "opensecrets-lobbying-record-2024",
+    "cadenceDays": 365,
+    "lastSuccessfulParse": "2026-12-21T00:00:00Z",
+    "lastSourceUpdate": "2026-12-21T00:00:00Z"
+  },
+  {
+    "sourceId": "opensecrets-top-clients-2024",
+    "cadenceDays": 365,
+    "lastSuccessfulParse": "2026-12-21T00:00:00Z",
+    "lastSourceUpdate": "2026-12-21T00:00:00Z"
+  },
+  {
+    "sourceId": "fec-24month-2023-2024",
+    "cadenceDays": 730,
+    "lastSuccessfulParse": "2026-12-21T00:00:00Z",
+    "lastSourceUpdate": "2026-12-21T00:00:00Z"
+  },
+  {
+    "sourceId": "opensecrets-outside-spending-2024",
+    "cadenceDays": 365,
+    "lastSuccessfulParse": "2026-12-21T00:00:00Z",
+    "lastSourceUpdate": "2026-12-21T00:00:00Z"
+  },
+  {
+    "sourceId": "house-clerk-ptr-20026314",
+    "cadenceDays": 365,
+    "lastSuccessfulParse": "2026-12-21T00:00:00Z",
+    "lastSourceUpdate": "2026-12-21T00:00:00Z"
+  },
+  {
+    "sourceId": "nj-elec-lobbying-2024",
+    "cadenceDays": 365,
+    "lastSuccessfulParse": "2026-12-21T00:00:00Z",
+    "lastSourceUpdate": "2026-12-21T00:00:00Z"
+  },
+  {
+    "sourceId": "capitol-trades-2024",
+    "cadenceDays": 365,
+    "lastSuccessfulParse": "2026-12-21T00:00:00Z",
+    "lastSourceUpdate": "2026-12-21T00:00:00Z"
+  }
+]

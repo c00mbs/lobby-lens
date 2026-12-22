@@ -135,6 +135,17 @@ citation verifier — uncited numbers and unknown citations are rejected.
 Architecture and free-tier fallbacks: [docs/NO_SPEND_AI.md](docs/NO_SPEND_AI.md).
 Analyst labeling rules: [docs/ANALYST_HONESTY.md](docs/ANALYST_HONESTY.md).
 
+## 🔁 $0 data pipeline — guarded refresh
+
+This repo stays **public** so GitHub Actions standard runner minutes stay
+free. Raw downloads are cached by content hash and only diffs re-parse;
+stale flags distinguish "source hasn't updated" from "our parser broke";
+row-count/date sanity refuses partial snapshots loudly and the last good
+snapshot stays live — never a silent overwrite. Baseline federal + NJ
+snapshot stays free and self-healing; partners can sponsor faster cadence
+or new states. See [docs/PIPELINE_GUARDS.md](docs/PIPELINE_GUARDS.md) and
+[docs/TIER_SPLIT.md](docs/TIER_SPLIT.md).
+
 ## 💙 Why it exists
 
 Lobbying is legal. Disclosure is public. And yet the record sits scattered across filings few people have time to read. Lobby Lens exists to make the money legible — boldly, in blue, and without overstating what the evidence shows.

@@ -9,7 +9,8 @@
     "bench": "node scripts/bench.mjs",
     "eval": "node scripts/eval.mjs",
     "analysis": "node scripts/analysis.mjs",
-    "eval:chains": "node scripts/eval-chains.mjs"
+    "eval:chains": "node scripts/eval-chains.mjs",
+    "refresh": "node scripts/refresh.mjs"
   },
   "engines": {
     "node": ">=20"
