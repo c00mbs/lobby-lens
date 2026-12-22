@@ -6,7 +6,9 @@
   "description": "Who pays politicians? Evidence-graded analysis over a static 2024 OpenSecrets + FEC snapshot. In-browser reasoning, receipts and limits printed beside every answer.",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "bench": "node scripts/bench.mjs"
+    "bench": "node scripts/bench.mjs",
+    "eval": "node scripts/eval.mjs",
+    "analysis": "node scripts/analysis.mjs"
   },
   "engines": {
     "node": ">=20"

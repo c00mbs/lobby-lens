@@ -1,0 +1,5 @@
+# Local configuration overrides (copy config.example.json to config.json).
+# No secrets belong in config — see docs/CONFIGURATION.md — but local
+# thresholds are a personal choice, not a repo default.
+config.json
+node_modules/

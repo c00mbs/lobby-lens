@@ -30,7 +30,12 @@ on the page. The analyst rules are implemented as a tested pure core in
 
 ## Verify it yourself
 ```bash
-npm test    # evidence-core + page-invariant tests, zero dependencies
+npm test          # core + analysis/eval/config + page-invariant tests, zero dependencies
 npm run bench
+npm run eval      # 52 labeled cases (fictional records) — see EVAL_RESULTS.md for limits
+npm run analysis  # reproducible pipeline over a fictional sample — see ANALYSIS_RESULTS.md
 ```
+Configuration for the analysis thresholds lives in `config.example.json`
+(copy to `config.json`); see `CONFIGURATION.md`. There are no API keys or
+secrets to configure — nothing here calls a model or fetches live filings.
 Always verify a consequential claim against the primary filing.

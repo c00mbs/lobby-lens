@@ -72,15 +72,39 @@ The analyst's rules are also implemented as a tested, dependency-free core:
 c00mbs/lobby-lens
 ├── index.html            ← the entire Lobby Lens app (static 2024 snapshot)
 ├── src/evidence.mjs      ← exact match · share arithmetic · HHI · evidence grades · refusal
-├── test/                 ← evidence-core + page-invariant tests (node --test)
-├── scripts/bench.mjs     ← honest micro-benchmark of the core
-└── docs/                 ← METHODOLOGY.md · DATA_SOURCES.md
+├── src/analysis.mjs      ← share distribution · Gini · concentration · anomaly flags
+├── src/eval.mjs          ← precision/recall/refusal/confusion over the labeled set
+├── src/config.mjs        ← validated analysis parameters (no secrets — nothing to authenticate)
+├── eval/cases.json       ← 52 labeled cases over fictional records (see limits below)
+├── data/sample-spenders.json ← fictional sample for the reproducible analysis pipeline
+├── config.example.json   ← copy to config.json to tune thresholds (docs/CONFIGURATION.md)
+├── test/                 ← core + analysis/eval/config + page-invariant tests (node --test)
+├── scripts/              ← bench.mjs · eval.mjs · analysis.mjs
+└── docs/                 ← METHODOLOGY · DATA_SOURCES · CONFIGURATION · EVAL_RESULTS · ANALYSIS_RESULTS
 ```
 
 ```bash
-npm test        # zero dependencies
+npm test          # zero dependencies
 npm run bench
+npm run eval      # labeled conformance evaluation; fails on any regression
+npm run analysis  # reproducible descriptive analysis over the fictional sample
 ```
+
+### Measured results — and what they do not mean
+
+- **Evaluation** ([docs/EVAL_RESULTS.md](docs/EVAL_RESULTS.md)): all 52
+  labeled cases pass — matching precision/recall 1.000 with a 46.4% refusal
+  rate, grading accuracy 100% across A/B/C/U, share-answer precision/recall
+  1.000. The records are **fictional** and the labels were hand-written from
+  [docs/METHODOLOGY.md](docs/METHODOLOGY.md), so this measures conformance
+  of the code to its own specification — a regression guard — **not**
+  accuracy against real filings.
+- **Analysis pipeline** ([docs/ANALYSIS_RESULTS.md](docs/ANALYSIS_RESULTS.md)):
+  deterministic concentration/share/anomaly report over 24 fictional sample
+  records (HHI 532.7, Gini 0.292, top-10 share 63.5% of the sample total).
+  Sample figures describe invented data only; the method is what transfers
+  to the loaded snapshot, and the doc names its artifacts (e.g. the small-n
+  HHI floor) beside the numbers.
 
 Honest scope: this public build reasons in-browser over the loaded 2024
 OpenSecrets + FEC snapshot. It is not a live LLM and does not fetch live
