@@ -1,0 +1,54 @@
+# Lobby Lens data refresh — $0 by construction.
+# PUBLIC repo: standard GitHub-hosted runners are free for public repos.
+# Keep this repo public; a private repo caps free minutes and a retrying
+# scraper parsing bulk zips can burn quota fast.
+name: Data refresh
+
+on:
+  schedule:
+    # Weekly, Mondays 07:00 UTC. Cadence is a tier knob (see docs/TIER_SPLIT.md):
+    # baseline stays weekly/free; partner-sponsored tiers raise cadence.
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+# Never let two refreshes race a snapshot swap.
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write # commit the accepted snapshot + cache manifest only
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20 # hard stop: a hung scraper must not burn minutes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Cache raw downloads by content hash; only diffs get re-parsed.
+      - name: Restore raw-download cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/raw
+          key: raw-downloads-${{ hashFiles('data/cache-manifest.json') }}
+          restore-keys: raw-downloads-
+
+      - name: Download + parse diffs + sanity-gate snapshot
+        # scripts/refresh.mjs must: planParse() against data/cache-manifest.json,
+        # parse only changed sources, classifyFreshness() per source, and
+        # decideSnapshotSwap() before writing. On refusal it exits non-zero
+        # (fail loudly) and writes nothing — last good snapshot stays live.
+        run: node scripts/refresh.mjs
+
+      - name: Commit accepted snapshot
+        # Runs only if the gate passed (previous step exit 0).
+        run: |
+          git config user.name "lobby-lens-refresh"
+          git config user.email "actions@github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "data: refresh snapshot (sanity gate passed)"
+          git push
