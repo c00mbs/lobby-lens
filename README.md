@@ -129,7 +129,9 @@ always false. A complete chain justifies scrutiny — never a conclusion.
 See [docs/EVIDENCE_CHAINS.md](docs/EVIDENCE_CHAINS.md),
 [docs/FRESHNESS_AND_COVERAGE.md](docs/FRESHNESS_AND_COVERAGE.md),
 [docs/CORRECTIONS_AND_LEGAL.md](docs/CORRECTIONS_AND_LEGAL.md), and
-[docs/TRADE_RANGES.md](docs/TRADE_RANGES.md). Source records with retrieval
+[docs/TRADE_RANGES.md](docs/TRADE_RANGES.md), and
+[docs/AUDIT_VERIFICATION.md](docs/AUDIT_VERIFICATION.md) (independent
+audit claims checked thrice, critical analyst/security cases test-enforced). Source records with retrieval
 dates and reproducible calculations live in
 [data/source-registry.json](data/source-registry.json).
 

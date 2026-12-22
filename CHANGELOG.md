@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — 2026-12-22 audit hardening
+- Fixed analyst entity bugs: unsupported politicians no longer default to
+  another member's file; named NJ members no longer shadowed by the
+  top-spender answer. Ambiguous organizations ask for clarification;
+  post-2024 and instruction-injection questions refuse explicitly.
+- Fixed global-search self-XSS (query echo now escaped); added CSP meta
+  and referrer policy; historical-snapshot chip in the header.
+- `test/audit-critical.test.mjs`: external audit critical cases run
+  against the real shipped analyst code. See docs/AUDIT_VERIFICATION.md.
+
 ## 0.3.0 — 2026-12-22
 - Evidence Chains (Money → Access → Policy → Action → Assessment) with
   automatic downgrade of unsourced links and causal-language rejection.
