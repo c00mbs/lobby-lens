@@ -77,6 +77,41 @@
   .watchlist li{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--platinum-dim);border-radius:10px;padding:10px 14px;margin:0 0 8px}
   footer.site{background:var(--ink);color:var(--platinum-dim);padding:40px 0}
   .signature{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-size:2.4rem;line-height:1.1;background:var(--gold-foil);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-right:.15em}
+
+  /* v1.1: evidence trail, influence graph, contradictions, coverage, compare */
+  select{font:inherit;padding:11px 14px;border:1.5px solid var(--platinum-dim);border-radius:10px;background:#fff;color:var(--text);max-width:100%}
+  select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .ev-list{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+  .ev-list li{background:#fff;border:1px solid var(--platinum-dim);border-radius:10px;padding:14px;min-width:0;overflow-wrap:break-word}
+  button.ev-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;padding:6px 12px;background:#eaf2f9;color:var(--navy);border-color:var(--steel)}
+  button.ev-id:hover{background:#d8e8f5}
+  .detail{background:#fff;border:2px solid var(--blue);border-radius:var(--radius);padding:20px;margin-top:16px;overflow-wrap:break-word}
+  .detail h3{margin-top:0}
+  .detail dl{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:6px 16px;margin:12px 0}
+  .detail dt{font-weight:700;color:var(--navy)}
+  .detail dd{margin:0;min-width:0}
+  @media (max-width:640px){.detail dl{grid-template-columns:1fr}.detail dt{margin-top:8px}}
+  .graph-chain{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:16px 0}
+  .graph-node{background:#fff;border:1.5px solid var(--blue);border-radius:10px;padding:12px 14px;flex:1 1 130px;min-width:0;overflow-wrap:break-word}
+  .graph-node.empty-node{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+  .graph-node .label{margin-bottom:4px}
+  .graph-arrow{align-self:center;font-weight:700;color:var(--steel)}
+  .edge-list{list-style:none;padding:0;margin:14px 0}
+  .edge-list li{margin:0 0 10px}
+  button.edge{width:100%;text-align:left;background:#fff;color:var(--text);border:2px solid var(--steel);padding:12px 16px}
+  button.edge:hover{background:#eaf2f9}
+  button.edge-documented{border-style:solid;border-color:var(--blue)}
+  button.edge-inferred{border-style:dashed;border-color:#9a7b24;background:#fdf6dd}
+  button.edge-not-established{border-style:dashed;border-color:#8a4b4b;background:#f9ecec}
+  .edge-kind{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin-right:8px;border:1.5px solid currentColor}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:10px 0}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .swatch{display:inline-block;width:44px;height:0;border-top:3px solid var(--blue)}
+  .swatch.inferred{border-top-style:dashed;border-top-color:#9a7b24}
+  .swatch.notest{border-top-style:dashed;border-top-color:#8a4b4b}
+  .review-pill{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;border:1.5px solid #8a4b4b;background:#f9ecec;color:#5f2d2d}
+  .compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+  .compare-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   @media (max-width:640px){
     header.site{padding:40px 0 32px}
@@ -98,6 +133,11 @@
       <a href="#headline">2026 headline</a>
       <a href="#delegation">NJ delegation</a>
       <a href="#evidence">Evidence states</a>
+      <a href="#evidence-trail">Evidence Trail</a>
+      <a href="#influence-graph">Influence Graph</a>
+      <a href="#contradictions">Contradictions</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#compare">Compare</a>
       <a href="#grader">Evidence grader</a>
       <a href="#analyst">Analyst</a>
       <a href="#dark-money">Dark money</a>
@@ -290,9 +330,70 @@
   </div>
 </section>
 
+
+<section id="evidence-trail" aria-labelledby="evidence-trail-h">
+  <h2 id="evidence-trail-h">Evidence Trail — every figure has a receipt</h2>
+  <p class="sub">Each loaded claim carries a stable ID (LL-EV-000001, LL-EV-000002, &hellip;). Select an ID to open its detail: source, filing or reporting period, summary, any calculation, supporting and contradicting records, verification status in evidence-state words only (never a numeric score), and the date last reviewed.</p>
+  <ul class="ev-list" id="evidence-list"></ul>
+  <noscript><p class="empty"><strong>Evidence Trail IDs LL-EV-000001 through LL-EV-000016</strong> are loaded in this page; enable JavaScript to open each record&rsquo;s detail. The figures themselves remain in the sections above.</p></noscript>
+  <div class="detail" id="evidence-detail" aria-live="polite" hidden></div>
+</section>
+
+<section id="influence-graph" aria-labelledby="influence-graph-h">
+  <h2 id="influence-graph-h">Influence Graph — documented links vs. open questions</h2>
+  <p class="sub">The chain a reader wants to trace is Company / spender &rarr; Lobbying firm &rarr; Committee &rarr; Politician &rarr; Contributions &rarr; Legislation &rarr; Contract. Only loaded, sourced entities appear. A solid edge is documented in a loaded record; a dashed edge is an inferred lane or a not-established link, labeled in words as well as line style. An inferred edge is a question to investigate &mdash; it does not establish that the relationship exists, and nothing here claims causation.</p>
+  <div class="legend" aria-label="Edge legend">
+    <span><span class="swatch" aria-hidden="true"></span> Documented (solid)</span>
+    <span><span class="swatch inferred" aria-hidden="true"></span> Inferred lane (dashed) &mdash; not a relationship claim</span>
+    <span><span class="swatch notest" aria-hidden="true"></span> Not established / empty (dashed)</span>
+  </div>
+  <div class="graph-chain" id="graph-chain" aria-label="Influence chain nodes"></div>
+  <h3>Edges — select one to see its evidence</h3>
+  <ul class="edge-list" id="edge-list"></ul>
+  <noscript><p class="empty">The Influence Graph needs JavaScript to open edge evidence. Documented: Mejia&rsquo;s committee assignments. Empty: lobbying firms, legislation, and contracts are not loaded in this version.</p></noscript>
+  <div class="detail" id="edge-detail" aria-live="polite" hidden></div>
+</section>
+
+<section id="contradictions" aria-labelledby="contradictions-h">
+  <h2 id="contradictions-h">Contradiction Detector — discrepancies kept visible</h2>
+  <p class="sub">Where loaded records disagree, cover different periods, or leave a period missing, the detector surfaces it instead of smoothing it over. Every item below is marked <span class="review-pill">Needs review</span> until a human checks it against the source &mdash; including the NJ ELEC original $103.01M versus revised $104.93M, period mismatches, and the missing Q4 2026.</p>
+  <div class="grid" id="contradiction-list"></div>
+  <noscript><p class="empty">Contradiction Detector items need JavaScript to render in full. Headline discrepancy: NJ ELEC 2024 original $103.01M vs. revised $104.93M (difference $1.92M) &mdash; status: needs review.</p></noscript>
+</section>
+
+<section id="coverage" aria-labelledby="coverage-h">
+  <h2 id="coverage-h">Coverage — who&rsquo;s missing</h2>
+  <p class="sub">What this version does not cover, named plainly. An empty lane is shown as empty; it is never filled with an estimate or a borrowed figure.</p>
+  <div class="table-scroll">
+  <table>
+    <caption>Coverage gaps in this version</caption>
+    <thead><tr><th scope="col">Area</th><th scope="col">What is missing</th><th scope="col">Why it matters</th><th scope="col">Evidence</th></tr></thead>
+    <tbody id="coverage-body"></tbody>
+  </table>
+  </div>
+  <noscript><p class="empty">Coverage gaps include Q4 2026 lobbying, year-end FEC figures, lobbying firms, legislation and votes, contracts, and contribution amounts by politician &mdash; all empty in this version.</p></noscript>
+</section>
+
+<section id="compare" aria-labelledby="compare-h">
+  <h2 id="compare-h">Compare — two loaded entities side by side</h2>
+  <p class="sub">Pick any two loaded spenders or politicians. Amounts, period, and evidence completeness (fields loaded out of fields checked, always with its denominator) are shown side by side. A spender&rsquo;s lobbying total and a politician&rsquo;s donor file are different lanes; the comparison says so rather than ranking them against each other.</p>
+  <div class="compare-controls">
+    <div>
+      <label for="compare-a">First entity</label>
+      <select id="compare-a"></select>
+    </div>
+    <div>
+      <label for="compare-b">Second entity</label>
+      <select id="compare-b"></select>
+    </div>
+  </div>
+  <div id="compare-output" aria-live="polite"></div>
+  <noscript><p class="empty">Compare mode needs JavaScript. Default pair: National Association of Realtors $57.44M vs. U.S. Chamber of Commerce $53.18M, Q1&ndash;Q3 2026 &mdash; a $4.26M difference.</p></noscript>
+</section>
+
 <section id="sources" aria-labelledby="sources-h">
   <h2 id="sources-h">Sources &amp; versioning</h2>
-  <p class="sub">Version: remediation build, December 28, 2026. Figures are frozen as loaded below; a newer filing does not silently rewrite this page.</p>
+  <p class="sub">Version: v1.1 (Evidence Trail, Influence Graph, Contradiction Detector, Coverage, Compare), December 28, 2026, built on the remediation build of the same date. Figures are frozen as loaded below; a newer filing does not silently rewrite this page.</p>
   <div class="table-scroll">
   <table>
     <caption>Source register for this version</caption>
@@ -317,7 +418,7 @@
   <div class="wrap">
     <p>Money moves power. Lobby Lens proves where it moved — and says so when the records do not.</p>
     <p><span class="signature">Stephanie</span></p>
-    <p class="note" style="color:var(--platinum-dim)">Lobby Lens &middot; remediation version, December 28, 2026 &middot; Q4 2026 and year-end FEC figures intentionally empty until their January 2027 deadlines.</p>
+    <p class="note" style="color:var(--platinum-dim)">Lobby Lens &middot; v1.1, December 28, 2026 &middot; Q4 2026 and year-end FEC figures intentionally empty until their January 2027 deadlines.</p>
   </div>
 </footer>
 <script id="app-logic">
@@ -340,7 +441,8 @@ var LOADED_SCOPE = [
   "FEC campaign data through November 23, 2026 (year-end empty until January 31, 2027)",
   "NJ delegation: Mullock NJ-2, Bennett NJ-7, Hamawy NJ-12 (seat January 3, 2027), Booker reelected, Mejia NJ-11",
   "NJ ELEC state lobbying: 2024 revised $104.93M (original $103.01M), 2025 $110.56M",
-  "Evidence grader checklist, alerts status, sources and versioning"
+  "Evidence grader checklist, alerts status, sources and versioning",
+  "v1.1: Evidence Trail (LL-EV IDs), Influence Graph, Contradiction Detector, Coverage gaps, Compare mode"
 ];
 
 var SOURCES = {
@@ -724,6 +826,310 @@ function analyzeQuery(query, state) {
   return result;
 }
 
+
+/* ---------------- v1.1: Evidence Trail ----------------
+   Every loaded claim gets a stable LL-EV id. Verification status uses the
+   five evidence states only; no numeric score is attached to any record. */
+var LAST_REVIEWED = "December 28, 2026";
+var EVIDENCE_TRAIL = [
+  { id: "LL-EV-000001", title: "Federal lobbying total, Jan-Sep 2026 (~$4.1B)", amountM: 4100,
+    source: "OpenSecrets (published November 12, 2026)", period: "Q1-Q3 2026 (273 days)",
+    summary: "Rounded total as reported. Because the denominator is rounded, every share computed from it is approximate.",
+    calculation: "Per day: ~$4,100M / 273 days = ~$15.02M per day.",
+    supporting: ["LL-EV-000002"], contradicting: ["LL-EV-000005"],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] },
+  { id: "LL-EV-000002", title: "Top 20 federal lobbying spenders combined ($365.67M)", amountM: 365.67,
+    source: "OpenSecrets (published November 12, 2026)", period: "Q1-Q3 2026 (273 days)",
+    summary: "Combined Q1-Q3 2026 lobbying spend of the top 20 spenders in the loaded set.",
+    calculation: "Share: $365.67M / ~$4,100M = ~8.9% (approximate; rounded denominator). Per day: $365.67M / 273 days = ~$1.34M per day.",
+    supporting: ["LL-EV-000001", "LL-EV-000003", "LL-EV-000004"], contradicting: ["LL-EV-000007"],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["top20"] },
+  { id: "LL-EV-000003", title: "National Association of Realtors lobbying ($57.44M)", amountM: 57.44,
+    source: "OpenSecrets (published November 12, 2026)", period: "Q1-Q3 2026",
+    summary: "Largest single spender in the loaded Q1-Q3 2026 set. No lobbying firm for this spender is loaded.",
+    calculation: "None on this record; the gap to the second spender is calculated on LL-EV-000004.",
+    supporting: ["LL-EV-000002"], contradicting: [],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["realtors"] },
+  { id: "LL-EV-000004", title: "U.S. Chamber of Commerce lobbying ($53.18M)", amountM: 53.18,
+    source: "OpenSecrets (published November 12, 2026)", period: "Q1-Q3 2026",
+    summary: "Second-largest spender in the loaded Q1-Q3 2026 set. No lobbying firm for this spender is loaded.",
+    calculation: "$57.44M - $53.18M = $4.26M behind the National Association of Realtors.",
+    supporting: ["LL-EV-000002", "LL-EV-000003"], contradicting: [],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["chamber"] },
+  { id: "LL-EV-000005", title: "Q4 2026 federal lobbying: empty", amountM: null,
+    source: "Lobbying Disclosure Act filings (lda.gov)", period: "Q4 2026; filings due January 20, 2027",
+    summary: "No Q4 figure is loaded or estimated. The space stays empty until Q4 filings are due and processed.",
+    calculation: "None. An annual 2026 total cannot be calculated from Q1-Q3 alone without inventing Q4.",
+    supporting: [], contradicting: ["LL-EV-000001"],
+    status: "Not established", lastReviewed: LAST_REVIEWED, entities: [] },
+  { id: "LL-EV-000006", title: "FEC campaign data loaded through November 23, 2026", amountM: null,
+    source: "Federal Election Commission (fec.gov)", period: "Through November 23, 2026; year-end due January 31, 2027",
+    summary: "The campaign/contributions lane exists for officeholders with existing filings, but contribution amounts by politician are not loaded in this version, and year-end figures are empty.",
+    calculation: "None. No per-politician contribution amount is loaded to calculate from.",
+    supporting: ["LL-EV-000009", "LL-EV-000010"], contradicting: [],
+    status: "Partially supported", lastReviewed: LAST_REVIEWED, entities: ["booker", "mejia"] },
+  { id: "LL-EV-000007", title: "2024 historical baseline: top 20 spenders ($531.2M)", amountM: 531.2,
+    source: "OpenSecrets", period: "Full-year 2024",
+    summary: "Historical baseline only. A full year is not directly comparable to Q1-Q3 2026, so no growth or decline claim is drawn from the pair.",
+    calculation: "None drawn. Subtracting a nine-month figure from a full-year figure would manufacture a trend.",
+    supporting: [], contradicting: ["LL-EV-000002"],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["top20"] },
+  { id: "LL-EV-000008", title: "NJ members-elect seat January 3, 2027; committees unassigned; donor files empty", amountM: null,
+    source: "Clerk of the U.S. House (clerk.house.gov)", period: "Status as loaded December 28, 2026; seats January 3, 2027",
+    summary: "Mullock (NJ-2), Bennett (NJ-7), and Hamawy (NJ-12) are members-elect. Committee assignments are unassigned and no donor record is shown or implied for them until filings exist.",
+    calculation: "Committee assignments are listed for 1 of the 5 named officeholders and members-elect on this page (1/5 = 20%), shown only with its numerator and denominator.",
+    supporting: ["LL-EV-000009"], contradicting: [],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["mullock", "bennett", "hamawy"] },
+  { id: "LL-EV-000009", title: "Mejia (NJ-11) took the oath April 20, 2026; committees Homeland Security and Small Business", amountM: null,
+    source: "Clerk of the U.S. House (clerk.house.gov)", period: "Oath April 20, 2026; status as loaded December 28, 2026",
+    summary: "Mejia is the one named officeholder on this page with committee assignments listed in the loaded set. The donor lane is the existing FEC filings lane through November 23, 2026; amounts are not loaded.",
+    calculation: "None.",
+    supporting: ["LL-EV-000006", "LL-EV-000008"], contradicting: [],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["mejia"] },
+  { id: "LL-EV-000010", title: "Booker (U.S. Senate, NJ) reelected; committees not restated in this loaded set", amountM: null,
+    source: "Clerk of the U.S. House (clerk.house.gov); FEC lane through November 23, 2026", period: "Status as loaded December 28, 2026",
+    summary: "Reelection is documented in the loaded set. Committee assignments are not restated here and are labeled as such rather than filled from memory.",
+    calculation: "None.",
+    supporting: ["LL-EV-000006"], contradicting: [],
+    status: "Partially supported", lastReviewed: LAST_REVIEWED, entities: ["booker"] },
+  { id: "LL-EV-000011", title: "Outside spending, 2024 ($4.46B)", amountM: 4460,
+    source: "OpenSecrets", period: "2024 cycle",
+    summary: "Total outside spending in the 2024 cycle in the loaded set. Outside spending is not all dark money; the lanes are kept apart on this page.",
+    calculation: "None on this record; the lower-bound share is calculated on LL-EV-000012.",
+    supporting: ["LL-EV-000012"], contradicting: [],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] },
+  { id: "LL-EV-000012", title: "Shell-company / dark-money portion, 2024 (>$1.3B, lower bound)", amountM: 1300,
+    source: "OpenSecrets", period: "2024 cycle",
+    summary: "A lower bound, not a total: at least this much arrived through shell companies or undisclosed channels. The ultimate source is undisclosed even where the immediate source is named in a filing.",
+    calculation: ">$1,300M / $4,460M = more than ~29.1% of outside spending, also a lower bound.",
+    supporting: ["LL-EV-000011"], contradicting: [],
+    status: "Partially supported", lastReviewed: LAST_REVIEWED, entities: [] },
+  { id: "LL-EV-000013", title: "NJ ELEC state lobbying, 2024 revised ($104.93M)", amountM: 104.93,
+    source: "NJ Election Law Enforcement Commission (elec.nj.gov)", period: "2024, revised figure",
+    summary: "Revised 2024 total. Use this figure for current comparisons; the original is kept visible on LL-EV-000014 so older citations can be reconciled.",
+    calculation: "Revision size: $104.93M - $103.01M = $1.92M.",
+    supporting: ["LL-EV-000015"], contradicting: ["LL-EV-000014"],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] },
+  { id: "LL-EV-000014", title: "NJ ELEC state lobbying, 2024 original ($103.01M, superseded)", amountM: 103.01,
+    source: "NJ Election Law Enforcement Commission (elec.nj.gov)", period: "2024, original figure (superseded by revision)",
+    summary: "The originally published 2024 figure, superseded by the revised $104.93M. Kept visible for reconciliation; do not use it for current comparisons.",
+    calculation: "$104.93M - $103.01M = $1.92M revision (see LL-EV-000013).",
+    supporting: [], contradicting: ["LL-EV-000013"],
+    status: "Partially supported", lastReviewed: LAST_REVIEWED, entities: [] },
+  { id: "LL-EV-000015", title: "NJ ELEC state lobbying, 2025 ($110.56M)", amountM: 110.56,
+    source: "NJ Election Law Enforcement Commission (elec.nj.gov)", period: "2025",
+    summary: "2025 state lobbying total in the loaded set.",
+    calculation: "Against revised 2024: $110.56M - $104.93M = $5.63M higher.",
+    supporting: ["LL-EV-000013"], contradicting: [],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] },
+  { id: "LL-EV-000016", title: "Evidence grader reports marks, not findings", amountM: null,
+    source: "This page (donor-to-vote checklist)", period: "Method, v1.1 December 28, 2026",
+    summary: "The grader records which of five evidence requirements the reader marked present. All five marked still does not establish that money caused a vote; cite the underlying records, not the checklist.",
+    calculation: "Count of marked requirements out of 5, reported as a count with its denominator.",
+    supporting: [], contradicting: [],
+    status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] }
+];
+
+function evidenceById(id) {
+  for (var i = 0; i < EVIDENCE_TRAIL.length; i++) {
+    if (EVIDENCE_TRAIL[i].id === id) return EVIDENCE_TRAIL[i];
+  }
+  return null;
+}
+
+function validateEvidenceTrail(trail) {
+  var problems = [];
+  var seen = {};
+  (trail || []).forEach(function (rec) {
+    if (!/^LL-EV-\d{6}$/.test(rec.id || "")) problems.push("bad id: " + rec.id);
+    if (seen[rec.id]) problems.push("duplicate id: " + rec.id);
+    seen[rec.id] = true;
+    ["title", "source", "period", "summary", "calculation", "status", "lastReviewed"].forEach(function (f) {
+      if (!rec[f] || !String(rec[f]).trim()) problems.push(rec.id + " missing " + f);
+    });
+    if (EVIDENCE_STATES.indexOf(rec.status) === -1) problems.push(rec.id + " status not an evidence state: " + rec.status);
+    (rec.supporting || []).concat(rec.contradicting || []).forEach(function (ref) {
+      if (!evidenceById(ref) && !(trail || []).some(function (r) { return r.id === ref; })) {
+        problems.push(rec.id + " references unknown record " + ref);
+      }
+      if (ref === rec.id) problems.push(rec.id + " references itself");
+    });
+  });
+  return problems;
+}
+
+/* ---------------- v1.1: Influence Graph ----------------
+   Documented edges rest on a loaded record. Inferred edges name the lane a
+   reader would investigate next; they do not establish a relationship.
+   Not-established edges mark where the chain is empty in this version. */
+var GRAPH_NODES = [
+  { id: "realtors", lane: "Company / spender", label: "National Association of Realtors — $57.44M, Q1-Q3 2026", empty: false },
+  { id: "chamber", lane: "Company / spender", label: "U.S. Chamber of Commerce — $53.18M, Q1-Q3 2026", empty: false },
+  { id: "lobbying-firm", lane: "Lobbying firm", label: "No lobbying firm loaded in this version", empty: true },
+  { id: "committee", lane: "Committee", label: "Homeland Security; Small Business (Mejia)", empty: false },
+  { id: "mejia", lane: "Politician", label: "Mejia (NJ-11), oath April 20, 2026", empty: false },
+  { id: "contributions", lane: "Contributions", label: "FEC lane through Nov 23, 2026; amounts by politician not loaded", empty: false },
+  { id: "legislation", lane: "Legislation", label: "No bill or vote loaded in this version", empty: true },
+  { id: "contract", lane: "Contract", label: "No contract loaded in this version", empty: true }
+];
+var GRAPH_CHAIN = ["realtors", "lobbying-firm", "committee", "mejia", "contributions", "legislation", "contract"];
+var GRAPH_EDGES = [
+  { id: "LL-EDGE-001", from: "realtors", to: "lobbying-firm", kind: "inferred",
+    label: "National Association of Realtors -> Lobbying firm",
+    note: "Inferred lane only: the spender and amount are documented, but no firm is loaded. This edge does not establish that this spender hired any particular firm, or any firm at all.",
+    evidence: ["LL-EV-000003"] },
+  { id: "LL-EDGE-002", from: "chamber", to: "lobbying-firm", kind: "inferred",
+    label: "U.S. Chamber of Commerce -> Lobbying firm",
+    note: "Inferred lane only: the spender and amount are documented, but no firm is loaded. This edge does not establish that this spender hired any particular firm, or any firm at all.",
+    evidence: ["LL-EV-000004"] },
+  { id: "LL-EDGE-003", from: "lobbying-firm", to: "committee", kind: "not-established",
+    label: "Lobbying firm -> Committee",
+    note: "Not established: no lobbying firm and no firm-to-committee contact record is loaded, so no link is drawn as fact.",
+    evidence: ["LL-EV-000009"] },
+  { id: "LL-EDGE-004", from: "committee", to: "mejia", kind: "documented",
+    label: "Homeland Security; Small Business -> Mejia (NJ-11)",
+    note: "Documented committee assignment in the loaded delegation record. Assignment alone says nothing about any spender or vote.",
+    evidence: ["LL-EV-000009"] },
+  { id: "LL-EDGE-005", from: "mejia", to: "contributions", kind: "documented",
+    label: "Mejia (NJ-11) -> Contributions (FEC lane)",
+    note: "Documented lane, empty amounts: an existing FEC filings lane through November 23, 2026 is loaded; contribution amounts and donors for Mejia are not loaded in this version.",
+    evidence: ["LL-EV-000006", "LL-EV-000009"] },
+  { id: "LL-EDGE-006", from: "contributions", to: "legislation", kind: "inferred",
+    label: "Contributions -> Legislation",
+    note: "Inferred lane only: this is the donor-to-vote question the evidence grader tests. No bill, vote, or timing record is loaded, and this edge does not establish that any contribution influenced any legislation.",
+    evidence: ["LL-EV-000006", "LL-EV-000016"] },
+  { id: "LL-EDGE-007", from: "legislation", to: "contract", kind: "not-established",
+    label: "Legislation -> Contract",
+    note: "Not established: no legislation and no contract record is loaded, so the end of the chain is honestly empty.",
+    evidence: ["LL-EV-000016"] },
+  { id: "LL-EDGE-008", from: "committee", to: "mejia", kind: "documented",
+    label: "Committee roster coverage: 1 of 5 named officeholders",
+    note: "Documented coverage limit: assignments are listed for 1 of the 5 named officeholders and members-elect (1/5 = 20%). Mullock, Bennett, and Hamawy are unassigned; Booker is not restated in this loaded set.",
+    evidence: ["LL-EV-000008", "LL-EV-000010"] }
+];
+
+function graphNodeById(id) {
+  for (var i = 0; i < GRAPH_NODES.length; i++) if (GRAPH_NODES[i].id === id) return GRAPH_NODES[i];
+  return null;
+}
+function validateGraph() {
+  var problems = [];
+  GRAPH_EDGES.forEach(function (edge) {
+    if (["documented", "inferred", "not-established"].indexOf(edge.kind) === -1) problems.push(edge.id + " bad kind " + edge.kind);
+    if (!graphNodeById(edge.from) || !graphNodeById(edge.to)) problems.push(edge.id + " unknown node");
+    if (!edge.evidence || !edge.evidence.length) problems.push(edge.id + " has no evidence");
+    (edge.evidence || []).forEach(function (ref) { if (!evidenceById(ref)) problems.push(edge.id + " unknown evidence " + ref); });
+    if (edge.kind !== "documented" && !/does not establish|Not established/i.test(edge.note)) {
+      problems.push(edge.id + " non-documented edge must say what it does not establish");
+    }
+  });
+  return problems;
+}
+
+/* ---------------- v1.1: Contradiction Detector ---------------- */
+function detectContradictions() {
+  var elecRevised = evidenceById("LL-EV-000013").amountM;
+  var elecOriginal = evidenceById("LL-EV-000014").amountM;
+  var elec2025 = evidenceById("LL-EV-000015").amountM;
+  return [
+    { id: "LL-CON-001", title: "NJ ELEC 2024: original $103.01M vs. revised $104.93M",
+      detail: "Two different totals for the same year are in circulation. The revised figure supersedes the original; citations of $103.01M will not reconcile with current comparisons until updated.",
+      arithmetic: "$104.93M - $103.01M = $" + (elecRevised - elecOriginal).toFixed(2) + "M revision. 2025 check: $110.56M - $104.93M = $" + (elec2025 - elecRevised).toFixed(2) + "M.",
+      status: "Needs review", evidence: ["LL-EV-000013", "LL-EV-000014", "LL-EV-000015"] },
+    { id: "LL-CON-002", title: "Period mismatch: full-year 2024 baseline vs. Q1-Q3 2026",
+      detail: "Top-20 spenders were $531.2M in full-year 2024 and $365.67M in Q1-Q3 2026. The periods differ by a quarter, so the pair supports no growth or decline claim.",
+      arithmetic: "No difference drawn: $531.2M (12 months) and $365.67M (9 months) are not subtracted from each other.",
+      status: "Needs review", evidence: ["LL-EV-000002", "LL-EV-000007"] },
+    { id: "LL-CON-003", title: "Missing Q4 2026 behind every 2026 total",
+      detail: "Federal lobbying is loaded for Q1-Q3 2026 only. Q4 filings are due January 20, 2027; any '2026 total' quoted before then is missing a quarter.",
+      arithmetic: "Q1-Q3 = 273 days loaded; Q4 = 0 days loaded. Annual total: not established.",
+      status: "Needs review", evidence: ["LL-EV-000001", "LL-EV-000005"] },
+    { id: "LL-CON-004", title: "Period mismatch across lanes: lobbying Q1-Q3 vs. FEC through Nov 23",
+      detail: "Lobbying figures end September 30, 2026 while the FEC lane runs through November 23, 2026, and year-end FEC figures are empty until January 31, 2027. The lanes must not be added or ranked against each other as if they covered the same period.",
+      arithmetic: "None drawn across lanes with different periods.",
+      status: "Needs review", evidence: ["LL-EV-000001", "LL-EV-000006"] },
+    { id: "LL-CON-005", title: "Rounded denominator behind the ~8.9% top-20 share",
+      detail: "The ~$4.1B federal total is rounded in the source, so the top-20 share is approximate. Quoting 8.9% without the approximation overstates the precision.",
+      arithmetic: "$365.67M / ~$4,100M = ~" + calculateShare(365.67, 4100).toFixed(1) + "% (approximate).",
+      status: "Needs review", evidence: ["LL-EV-000001", "LL-EV-000002"] },
+    { id: "LL-CON-006", title: "Dark-money figure is a lower bound, not a total",
+      detail: "Outside spending was $4.46B in 2024; the shell-company / dark-money portion is >$1.3B. Treating >$1.3B as the full dark-money total, or $4.46B as all dark money, both misstate the records.",
+      arithmetic: ">$1,300M / $4,460M = more than ~" + calculateShare(1300, 4460).toFixed(1) + "% (lower bound).",
+      status: "Needs review", evidence: ["LL-EV-000011", "LL-EV-000012"] },
+    { id: "LL-CON-007", title: "Committee roster is 1 of 5, not a full delegation picture",
+      detail: "Assignments are listed only for Mejia. Mullock, Bennett, and Hamawy are unassigned members-elect and Booker's assignments are not restated, so committee-level comparisons across the delegation cannot be drawn yet.",
+      arithmetic: "1/5 = 20% of the named roster has assignments listed, shown with numerator and denominator.",
+      status: "Needs review", evidence: ["LL-EV-000008", "LL-EV-000009", "LL-EV-000010"] }
+  ];
+}
+
+/* ---------------- v1.1: Coverage / who's missing ---------------- */
+var COVERAGE_GAPS = [
+  { area: "Q4 2026 federal lobbying", missing: "Entire quarter; filings due January 20, 2027", why: "No annual 2026 total or full-year comparison is possible until it lands.", evidence: ["LL-EV-000005"] },
+  { area: "Year-end FEC figures", missing: "Reports due January 31, 2027; lane loaded through November 23, 2026 only", why: "Contribution totals for the cycle are incomplete.", evidence: ["LL-EV-000006"] },
+  { area: "Contribution amounts by politician", missing: "Donors and amounts for Booker and Mejia; any filings for Mullock, Bennett, Hamawy", why: "The Contributions lane of the graph has no amounts to trace.", evidence: ["LL-EV-000006", "LL-EV-000008"] },
+  { area: "Lobbying firms", missing: "Every firm behind every loaded spender", why: "The Company -> Lobbying firm -> Committee chain cannot be documented past the spender.", evidence: ["LL-EV-000003", "LL-EV-000004"] },
+  { area: "Top-20 spender list", missing: "Ranks 3-20 individually; only the combined $365.67M and top two are loaded", why: "Most of the top-20 money cannot be attributed to a named spender here.", evidence: ["LL-EV-000002"] },
+  { area: "Committee assignments", missing: "Mullock, Bennett, Hamawy (unassigned); Booker (not restated)", why: "Only 1 of 5 named officeholders can be placed on a committee.", evidence: ["LL-EV-000008", "LL-EV-000010"] },
+  { area: "Rest of the NJ delegation", missing: "Officeholders beyond the five named changes", why: "This page tracks delegation changes, not the full delegation.", evidence: ["LL-EV-000008"] },
+  { area: "Legislation and votes", missing: "Every bill and vote", why: "No donor-to-vote claim can be graded past the checklist without them.", evidence: ["LL-EV-000016"] },
+  { area: "Contracts", missing: "Every federal or state contract", why: "The end of the influence chain is empty in this version.", evidence: ["LL-EV-000016"] },
+  { area: "Ultimate sources of dark money", missing: "Original funders behind shell companies / undisclosed channels (>$1.3B lower bound)", why: "Immediate-source disclosure does not reveal the ultimate source.", evidence: ["LL-EV-000012"] },
+  { area: "NJ state-level spenders and firms", missing: "Who spent the NJ ELEC totals; only statewide totals are loaded", why: "Trenton money cannot be traced to a spender or firm here.", evidence: ["LL-EV-000013", "LL-EV-000015"] }
+];
+
+/* ---------------- v1.1: Compare mode ---------------- */
+var ENTITY_EVIDENCE = {
+  realtors: ["LL-EV-000003"], chamber: ["LL-EV-000004"], top20: ["LL-EV-000002", "LL-EV-000007"],
+  booker: ["LL-EV-000010", "LL-EV-000006"], mullock: ["LL-EV-000008"], bennett: ["LL-EV-000008"],
+  hamawy: ["LL-EV-000008"], mejia: ["LL-EV-000009", "LL-EV-000006"]
+};
+function entityProfile(id) {
+  var e = ENTITIES[id];
+  if (!e) return null;
+  var fields;
+  if (e.kind === "politician") {
+    var committeesLoaded = e.committees !== "Unassigned" && !/not restated/i.test(e.committees);
+    fields = [
+      { label: "Seat", value: e.seat, loaded: true },
+      { label: "Status", value: e.status, loaded: true },
+      { label: "Committees", value: e.committees, loaded: committeesLoaded },
+      { label: "Donor / contribution amounts", value: "Not loaded (" + e.donorFile + ")", loaded: false },
+      { label: "Legislation / votes", value: "Not loaded in this version", loaded: false },
+      { label: "Evidence records", value: (ENTITY_EVIDENCE[id] || []).join(", "), loaded: (ENTITY_EVIDENCE[id] || []).length > 0 }
+    ];
+  } else {
+    fields = [
+      { label: "Lobbying amount", value: fmtM(e.amountM), loaded: true },
+      { label: "Period", value: "Q1-Q3 2026", loaded: true },
+      { label: "Source", value: "OpenSecrets (published November 12, 2026)", loaded: true },
+      { label: "Lobbying firm", value: "Not loaded in this version", loaded: false },
+      { label: "Contributions link", value: "Not loaded; lobbying and contributions are separate lanes", loaded: false },
+      { label: "Evidence records", value: (ENTITY_EVIDENCE[id] || []).join(", "), loaded: (ENTITY_EVIDENCE[id] || []).length > 0 }
+    ];
+  }
+  var loadedCount = fields.filter(function (f) { return f.loaded; }).length;
+  return { id: id, name: e.name, kind: e.kind, amountM: typeof e.amountM === "number" ? e.amountM : null,
+           period: e.kind === "politician" ? "FEC lane through November 23, 2026; status as loaded December 28, 2026" : "Q1-Q3 2026",
+           fields: fields,
+           completeness: { loaded: loadedCount, total: fields.length,
+                           label: loadedCount + " of " + fields.length + " fields loaded" } };
+}
+function compareEntities(aId, bId) {
+  var a = entityProfile(aId), b = entityProfile(bId);
+  if (!a || !b) return null;
+  var bothAmounts = a.amountM !== null && b.amountM !== null;
+  var result = { a: a, b: b, same: aId === bId, comparable: bothAmounts && aId !== bId,
+                 amountDiffM: bothAmounts ? Math.abs(a.amountM - b.amountM) : null,
+                 largerId: bothAmounts && a.amountM !== b.amountM ? (a.amountM > b.amountM ? aId : bId) : null,
+                 note: "" };
+  if (result.same) result.note = "Same entity selected twice; pick a second entity to compare.";
+  else if (bothAmounts) result.note = "Both amounts are federal lobbying, Q1-Q3 2026, so the difference is a like-for-like subtraction.";
+  else if (a.kind === "politician" && b.kind === "politician") result.note = "Neither politician has contribution amounts loaded, so no money comparison is drawn; compare status, committees, and evidence completeness instead.";
+  else result.note = "A lobbying total and a politician's donor file are different lanes with different periods; they are shown side by side, not ranked against each other.";
+  return result;
+}
+
 var HEADLINE_SUMMARY = "Lobby Lens: federal lobbying Jan-Sep 2026 ~$4.1B (OpenSecrets, Nov 12, 2026). " +
   "Top 20 spenders $365.67M (~8.9% of the rounded total, approximate). " +
   "Realtors $57.44M; U.S. Chamber of Commerce $53.18M. " +
@@ -735,7 +1141,12 @@ globalThis.LobbyLens = {
   rosterPercent: rosterPercent, graderVerdict: graderVerdict, copyText: copyText,
   addToWatchlist: addToWatchlist, parseWatchlist: parseWatchlist,
   createAnalystState: createAnalystState, analyzeQuery: analyzeQuery,
-  HEADLINE_SUMMARY: HEADLINE_SUMMARY
+  HEADLINE_SUMMARY: HEADLINE_SUMMARY,
+  EVIDENCE_TRAIL: EVIDENCE_TRAIL, evidenceById: evidenceById, validateEvidenceTrail: validateEvidenceTrail,
+  GRAPH_NODES: GRAPH_NODES, GRAPH_CHAIN: GRAPH_CHAIN, GRAPH_EDGES: GRAPH_EDGES,
+  graphNodeById: graphNodeById, validateGraph: validateGraph,
+  detectContradictions: detectContradictions, COVERAGE_GAPS: COVERAGE_GAPS,
+  ENTITY_EVIDENCE: ENTITY_EVIDENCE, entityProfile: entityProfile, compareEntities: compareEntities
 };
 
 /* ---------------- DOM wiring (browser only) ---------------- */
@@ -851,6 +1262,155 @@ if (typeof document !== "undefined" && document.getElementById("analyst-form")) 
     try { window.localStorage.removeItem(WATCH_KEY); } catch (err) { /* already gone */ }
     renderWatchlist("Watchlist cleared. Nothing remains stored on this device.");
   });
+
+  /* ---- v1.1 DOM wiring ---- */
+  function statePill(status) {
+    var cls = status === "Calculated from documented figures" ? "state calc"
+      : status === "Partially supported" ? "state partial"
+      : status === "Unverified" ? "state unverified"
+      : status === "Not established" ? "state notest" : "state";
+    return "<span class=\"" + cls + "\">" + escapeHtml(status) + "</span>";
+  }
+  function evButtons(ids) {
+    if (!ids || !ids.length) return "None loaded in this version.";
+    return ids.map(function (id) {
+      return "<button type=\"button\" class=\"ev-id\" data-evidence=\"" + escapeHtml(id) + "\" aria-label=\"Open evidence record " + escapeHtml(id) + "\">" + escapeHtml(id) + "</button>";
+    }).join(" ");
+  }
+  function openEvidence(id, moveFocus) {
+    var rec = evidenceById(id);
+    var box = document.getElementById("evidence-detail");
+    if (!rec || !box) return;
+    box.hidden = false;
+    box.innerHTML =
+      "<h3 tabindex=\"-1\" id=\"evidence-detail-h\">" + escapeHtml(rec.id) + " — " + escapeHtml(rec.title) + "</h3>" +
+      "<p>" + statePill(rec.status) + "</p><dl>" +
+      "<dt>Source</dt><dd>" + escapeHtml(rec.source) + "</dd>" +
+      "<dt>Filing / reporting period</dt><dd>" + escapeHtml(rec.period) + "</dd>" +
+      "<dt>Summary</dt><dd>" + escapeHtml(rec.summary) + "</dd>" +
+      "<dt>Calculation</dt><dd>" + escapeHtml(rec.calculation) + "</dd>" +
+      "<dt>Supporting records</dt><dd>" + evButtons(rec.supporting) + "</dd>" +
+      "<dt>Contradicting records</dt><dd>" + evButtons(rec.contradicting) + "</dd>" +
+      "<dt>Verification status</dt><dd>" + escapeHtml(rec.status) + " (evidence state only; no numeric score)</dd>" +
+      "<dt>Last reviewed</dt><dd>" + escapeHtml(rec.lastReviewed) + "</dd></dl>" +
+      "<div class=\"row\"><button type=\"button\" class=\"secondary\" id=\"evidence-detail-close\">Close detail</button></div>";
+    wireEvidenceButtons(box);
+    document.getElementById("evidence-detail-close").addEventListener("click", function () { box.hidden = true; });
+    if (moveFocus) document.getElementById("evidence-detail-h").focus();
+  }
+  function wireEvidenceButtons(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("[data-evidence]"), function (btn) {
+      btn.addEventListener("click", function () {
+        openEvidence(btn.getAttribute("data-evidence"), true);
+        document.getElementById("evidence-trail").scrollIntoView({ block: "start" });
+      });
+    });
+  }
+  var evList = document.getElementById("evidence-list");
+  if (evList) {
+    evList.innerHTML = EVIDENCE_TRAIL.map(function (rec) {
+      return "<li><button type=\"button\" class=\"ev-id\" data-evidence=\"" + escapeHtml(rec.id) + "\" aria-label=\"Open evidence record " + escapeHtml(rec.id) + ": " + escapeHtml(rec.title) + "\">" + escapeHtml(rec.id) + "</button>" +
+        "<p><strong>" + escapeHtml(rec.title) + "</strong></p>" +
+        "<p class=\"note\">" + escapeHtml(rec.period) + "</p>" + statePill(rec.status) + "</li>";
+    }).join("");
+    wireEvidenceButtons(evList);
+  }
+
+  var chain = document.getElementById("graph-chain");
+  if (chain) {
+    chain.innerHTML = GRAPH_CHAIN.map(function (nodeId, i) {
+      var n = graphNodeById(nodeId);
+      var html = "<div class=\"graph-node" + (n.empty ? " empty-node" : "") + "\"><p class=\"label\">" + escapeHtml(n.lane) + "</p><p>" + escapeHtml(n.label) + "</p></div>";
+      if (i < GRAPH_CHAIN.length - 1) html += "<span class=\"graph-arrow\" aria-hidden=\"true\">&rarr;</span>";
+      return html;
+    }).join("");
+  }
+  function openEdge(edgeId) {
+    var edge = null;
+    GRAPH_EDGES.forEach(function (e) { if (e.id === edgeId) edge = e; });
+    var box = document.getElementById("edge-detail");
+    if (!edge || !box) return;
+    var kindLabel = edge.kind === "documented" ? "Documented" : edge.kind === "inferred" ? "Inferred lane" : "Not established";
+    box.hidden = false;
+    box.innerHTML =
+      "<h3 tabindex=\"-1\" id=\"edge-detail-h\">" + escapeHtml(edge.label) + "</h3>" +
+      "<p><span class=\"edge-kind\">" + kindLabel + "</span></p>" +
+      "<p>" + escapeHtml(edge.note) + "</p>" +
+      "<p><strong>Evidence:</strong> " + evButtons(edge.evidence) + "</p>" +
+      "<div class=\"row\"><button type=\"button\" class=\"secondary\" id=\"edge-detail-close\">Close detail</button></div>";
+    wireEvidenceButtons(box);
+    document.getElementById("edge-detail-close").addEventListener("click", function () { box.hidden = true; });
+    document.getElementById("edge-detail-h").focus();
+  }
+  var edgeList = document.getElementById("edge-list");
+  if (edgeList) {
+    edgeList.innerHTML = GRAPH_EDGES.map(function (edge) {
+      var kindLabel = edge.kind === "documented" ? "Documented" : edge.kind === "inferred" ? "Inferred lane" : "Not established";
+      return "<li><button type=\"button\" class=\"edge edge-" + escapeHtml(edge.kind) + "\" data-edge=\"" + escapeHtml(edge.id) + "\" aria-label=\"Open evidence for edge: " + escapeHtml(edge.label) + " (" + kindLabel + ")\">" +
+        "<span class=\"edge-kind\">" + kindLabel + "</span>" + escapeHtml(edge.label) + "</button></li>";
+    }).join("");
+    Array.prototype.forEach.call(edgeList.querySelectorAll("[data-edge]"), function (btn) {
+      btn.addEventListener("click", function () { openEdge(btn.getAttribute("data-edge")); });
+    });
+  }
+
+  var conList = document.getElementById("contradiction-list");
+  if (conList) {
+    conList.innerHTML = detectContradictions().map(function (c) {
+      return "<div class=\"card\"><p class=\"label\">" + escapeHtml(c.id) + "</p><h3>" + escapeHtml(c.title) + "</h3>" +
+        "<p><span class=\"review-pill\">" + escapeHtml(c.status) + "</span></p>" +
+        "<p class=\"note\">" + escapeHtml(c.detail) + "</p>" +
+        "<p class=\"note\"><strong>Arithmetic:</strong> " + escapeHtml(c.arithmetic) + "</p>" +
+        "<p><strong>Evidence:</strong> " + evButtons(c.evidence) + "</p></div>";
+    }).join("");
+    wireEvidenceButtons(conList);
+  }
+
+  var covBody = document.getElementById("coverage-body");
+  if (covBody) {
+    covBody.innerHTML = COVERAGE_GAPS.map(function (g) {
+      return "<tr><td><strong>" + escapeHtml(g.area) + "</strong></td><td>" + escapeHtml(g.missing) + "</td><td>" + escapeHtml(g.why) + "</td><td>" + evButtons(g.evidence) + "</td></tr>";
+    }).join("");
+    wireEvidenceButtons(covBody);
+  }
+
+  var compareA = document.getElementById("compare-a");
+  var compareB = document.getElementById("compare-b");
+  function profileCard(p) {
+    return "<div class=\"card\"><p class=\"label\">" + escapeHtml(p.kind) + "</p><h3>" + escapeHtml(p.name) + "</h3>" +
+      "<p class=\"stat\">" + (p.amountM !== null ? escapeHtml(fmtM(p.amountM)) : "No amount loaded") + "</p>" +
+      "<p class=\"note\"><strong>Period:</strong> " + escapeHtml(p.period) + "</p>" +
+      "<p class=\"note\"><strong>Evidence completeness:</strong> " + escapeHtml(p.completeness.label) + "</p><dl>" +
+      p.fields.map(function (f) {
+        return "<dt><strong>" + escapeHtml(f.label) + "</strong></dt><dd>" + escapeHtml(f.value) + (f.loaded ? "" : " <span class=\"state notest\">Not established</span>") + "</dd>";
+      }).join("") + "</dl></div>";
+  }
+  function renderCompare() {
+    var out = document.getElementById("compare-output");
+    if (!out || !compareA || !compareB) return;
+    var cmp = compareEntities(compareA.value, compareB.value);
+    if (!cmp) { out.innerHTML = "<p class=\"empty\">Pick two loaded entities to compare.</p>"; return; }
+    var summary = cmp.comparable
+      ? "<p class=\"verdict\">Difference: " + escapeHtml(fmtM(cmp.a.amountM)) + " vs. " + escapeHtml(fmtM(cmp.b.amountM)) +
+        " = $" + cmp.amountDiffM.toFixed(2) + "M" + (cmp.largerId ? "; larger: " + escapeHtml(ENTITIES[cmp.largerId].name) : "; equal amounts") +
+        ". " + escapeHtml(cmp.note) + "</p>"
+      : "<p class=\"verdict\">" + escapeHtml(cmp.note) + "</p>";
+    out.innerHTML = summary + "<div class=\"compare-grid\">" + profileCard(cmp.a) + profileCard(cmp.b) + "</div>";
+  }
+  if (compareA && compareB) {
+    var options = Object.keys(ENTITIES).map(function (id) {
+      var e = ENTITIES[id];
+      return "<option value=\"" + escapeHtml(id) + "\">" + escapeHtml(e.name) + " (" + escapeHtml(e.kind) + ")</option>";
+    }).join("");
+    compareA.innerHTML = options;
+    compareB.innerHTML = options;
+    compareA.value = "realtors";
+    compareB.value = "chamber";
+    compareA.addEventListener("change", renderCompare);
+    compareB.addEventListener("change", renderCompare);
+    renderCompare();
+  }
+
   renderWatchlist(watchlist.length ? "Watchlist restored from this browser (" + watchlist.length + " saved)." : "");
 }
 </script>
