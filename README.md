@@ -128,3 +128,9 @@ v1.2 is scoped as a pilot:
   undocumented one as established.
 - It does not send live alerts from the watchlist.
 - It does not claim a manual refresh was automated.
+
+## Limits beside the claims
+
+- **Correlation is not corruption.** Money, issue, and timing in public filings do not, by themselves, prove any single vote, contract, bribe, or bargain.
+- **No legal conclusions.** Lobby Lens shows records, calculations, and evidence states; it does not determine that any person or organization broke the law.
+- Sources include OpenSecrets and the Federal Election Commission (FEC), labeled with period and retrieval context wherever figures appear.

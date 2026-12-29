@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Lobby Lens \u2014 who pays to influence public policy, with the evidence shown for every claim. Money moves power. Lobby Lens proves where it moved.",
   "scripts": {
-    "test": "node --test test/refresh-producer.test.mjs test/v12.test.mjs test/foundation.test.mjs",
+    "test": "node --test test/*.test.mjs",
     "bench": "node scripts/bench.mjs",
     "eval": "node scripts/eval.mjs",
     "analysis": "node scripts/analysis.mjs",
