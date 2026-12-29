@@ -58,8 +58,10 @@ label, and no 2025/2026 manual figure was invented to fill the gap.
    completeness (`fetchedCount` vs the API's `count`), and totals.
 5. **Validate, fail-closed.** See the gate list below.
 6. **Swap or refuse.** On success, the candidate is written atomically
-   (temp file + rename) to `data/candidate-snapshot.json` and
-   `data/last-good-snapshot.json`. On any failure, **nothing is written**,
+   (temp file + rename) to `data/lda-candidate-snapshot.json`,
+   `data/lda-last-good-snapshot.json`, and finally
+   `data/published-dataset.json` LAST as the atomic commit point the
+   public page reads. On any failure, **nothing is written**,
    the job exits 1, and the previous last good snapshot stays live,
    byte-for-byte untouched.
 
@@ -83,8 +85,13 @@ A candidate is refused (last good stays live, exit 1) if any of these hold:
 - Zero rows.
 - Scope mismatch: any row outside the requested year/quarter, or the
   candidate scope differs from the requested scope.
-- Row count collapsed below 50% of last good (partial/rate-limited response
-  suspected) or spiked above 5× last good (duplicate merge suspected).
+- Row count collapsed below 50% of the TYPED LDA baseline or spiked above
+  5× it. Typed means `snapshotType: "lda-filings"` from the LDA source
+  with LDA-shaped rows (`classifyBaseline`). The legacy
+  `data/last-good-snapshot.json` holds 7 source-registry records, is NOT
+  an LDA baseline, and is never compared against or overwritten; a
+  non-LDA/absent baseline is a first LDA ingestion judged on completeness
+  and internal consistency, loudly labeled.
 - Newest record date in the future, coverage moved backwards versus last
   good, or `newestDate` inconsistent with the rows.
 - `retrievedAt` invalid or in the future.
@@ -199,3 +206,25 @@ preservation), schema-refusal cases, completeness/deduplication, every
 validation-gate refusal, last-good preservation, manual-source labeling,
 offline-fixture parsing, strict argument parsing, and revision
 determinism — all with synthetic fixtures, no network.
+
+
+## Foundation fix (v1.2.1, Dec 28, 2026)
+
+- Typed LDA baseline separate from source registry (above); first-run
+  validation no longer compares filings against registry records.
+- Validated output connects to the public app: refresh publishes
+  `data/published-dataset.json` (datasetVersion, retrievedAt, scope,
+  rowCount, revision, totals-as-filed semantics, top clients as filed)
+  written last via temp-file + rename. `index.html` fetches only that
+  manifest (textContent rendering, honest fallback) and displays dataset
+  version/retrieval/status in Pilot scope. Embedded editorial figures keep
+  their frozen dataset label until reconciled — never silently relabeled.
+- Shipped manifest status is `manual-frozen-awaiting-first-lda-refresh`:
+  no automated refresh has published yet. Production dry-run smoke
+  Dec 28, 2026: LDA.gov 2026 Q3 count 27,526 filings; 2-page anonymous
+  fetch parsed real filings and was correctly REFUSED as incomplete,
+  nothing written. A full publish needs `LDA_API_KEY` (anonymous pacing
+  cannot finish a quarter inside CI timeout) and a non-dry-run dispatch.
+- Workflow `.github/workflows/data-refresh.yml` describes this producer
+  (typed paths, manifest-last, manual sources labeled); scheduled runs
+  dry-run by default.

@@ -1,0 +1,11 @@
+{
+  "manifestType": "lobby-lens-published-dataset",
+  "schemaVersion": 1,
+  "status": "manual-frozen-awaiting-first-lda-refresh",
+  "datasetVersion": "LL-2026Q3-20261228.1",
+  "retrievedAt": "2026-12-28T00:00:00.000Z",
+  "scope": { "filingYear": 2026, "filingPeriod": "third_quarter", "filingPeriodDisplay": "Q1-Q3 2026 loaded manually; Q4 due January 20, 2027" },
+  "rowCount": null,
+  "newestDate": null,
+  "note": "Embedded figures on the public page are the manual frozen dataset above. No automated LDA refresh has published yet; the first validated refresh replaces this manifest atomically (manifest written last) with status lda-refresh-published, its own datasetVersion, retrievedAt, rowCount and revision. Until then this file must not be read as live data."
+}

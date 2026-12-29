@@ -233,7 +233,9 @@ test("a complete, sane candidate validates clean", () => {
     now: NOW,
     expectedScope: { filingYear: 2026, filingPeriod: "third_quarter" },
   });
-  assert.deepEqual(verdict, { ok: true, errors: [], warnings: [] });
+  assert.equal(verdict.ok, true);
+  assert.deepEqual(verdict.errors, []);
+  assert.ok(verdict.warnings.some((w) => w.includes("first LDA ingestion")));
 });
 
 test("validation rejects empty, future-dated, tampered, and credential-carrying candidates", () => {
@@ -271,21 +273,22 @@ test("validation rejects empty, future-dated, tampered, and credential-carrying 
 test("validation rejects row-count collapse and spike versus last good", () => {
   const candidate = buildCandidate([syntheticPage(syntheticFilings(10))]);
 
-  const bigLastGood = { rows: Array.from({ length: 100 }, () => ({})), newestDate: "2026-10-01" };
+  const bigLastGood = buildCandidate([syntheticPage(syntheticFilings(100))]);
   assert.ok(
     validateCandidateSnapshot(candidate, bigLastGood, { now: NOW }).errors.some((e) =>
       e.includes("row count collapsed"),
     ),
   );
 
-  const tinyLastGood = { rows: [{}], newestDate: "2026-10-01" };
+  const tinyLastGood = buildCandidate([syntheticPage(syntheticFilings(1))]);
   assert.ok(
     validateCandidateSnapshot(candidate, tinyLastGood, { now: NOW }).errors.some((e) =>
       e.includes("row count spiked"),
     ),
   );
 
-  const newerLastGood = { rows: syntheticFilings(10), newestDate: "2026-12-01" };
+  const newerLastGood = buildCandidate([syntheticPage(syntheticFilings(10))]);
+  newerLastGood.newestDate = "2026-12-01";
   assert.ok(
     validateCandidateSnapshot(candidate, newerLastGood, { now: NOW }).errors.some((e) =>
       e.includes("coverage moved backwards"),

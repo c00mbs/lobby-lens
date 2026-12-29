@@ -1,3 +1,9 @@
+## v1.2.1 — Foundation (Dec 28, 2026)
+
+- Typed LDA baseline (`lda-filings`) separate from legacy source-registry snapshot; first-ingestion validation fixes 7-row false-spike trap.
+- Atomic publish: candidate + LDA last-good + `data/published-dataset.json` manifest last; public page reads manifest, displays dataset version/retrieval/status, honest frozen fallback.
+- Workflow aligned with producer; production LDA dry-run smoke verified (2026 Q3 count 27,526; partial fetch refused, nothing written).
+
 # Changelog
 
 All notable changes to Lobby Lens are recorded here. Dataset versions are

@@ -13,6 +13,8 @@
 import { createHash } from "node:crypto";
 
 export const LDA_API_BASE = "https://lda.gov/api/v1/filings/";
+export const LDA_SNAPSHOT_TYPE = "lda-filings";
+export const PUBLISHED_MANIFEST_TYPE = "lobby-lens-published-dataset";
 
 export const LDA_PERIODS = Object.freeze([
   "first_quarter",
@@ -332,8 +334,23 @@ export function buildCandidateSnapshot({ pages, retrievedAt, filingYear, filingP
 
   const firstRaw = parsedPages.find((p) => p.results.length > 0)?.results[0] ?? null;
 
+  const byClient = new Map();
+  for (const row of rows) {
+    if (row.amount === null) continue;
+    const cur = byClient.get(row.clientName) ?? { clientName: row.clientName, totalReportedAmount: 0, filings: 0 };
+    cur.totalReportedAmount = Math.round((cur.totalReportedAmount + row.amount) * 100) / 100;
+    cur.filings += 1;
+    byClient.set(row.clientName, cur);
+  }
+  const topClientsAsFiled = [...byClient.values()]
+    .sort((a, b) => b.totalReportedAmount - a.totalReportedAmount || a.clientName.localeCompare(b.clientName))
+    .slice(0, 20);
+  const revision = snapshotRevision(rows);
+  const q = { first_quarter: "Q1", second_quarter: "Q2", third_quarter: "Q3", fourth_quarter: "Q4" }[period];
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
+    snapshotType: LDA_SNAPSHOT_TYPE,
+    datasetVersion: `LL-LDA-${filingYear}${q}-${retrieved.toISOString().slice(0,10).replaceAll("-","")}.${revision.slice(7,13)}`,
     source: {
       id: "lda-gov-filings",
       publisher: "U.S. Senate Office of Public Records (LDA.gov)",
@@ -342,7 +359,7 @@ export function buildCandidateSnapshot({ pages, retrievedAt, filingYear, filingP
     },
     scope: { filingYear, filingPeriod: period, filingPeriodDisplay: periodLabel(period) },
     retrievedAt: retrieved.toISOString(),
-    revision: snapshotRevision(rows),
+    revision,
     schemaFingerprint: schemaFingerprint(firstRaw),
     complete,
     expectedCount,
@@ -351,7 +368,51 @@ export function buildCandidateSnapshot({ pages, retrievedAt, filingYear, filingP
     newestDate,
     totals,
     manualSources: manualSourceReport(),
+    topClientsAsFiled,
     rows,
+  };
+}
+
+// Typed baseline classification. The legacy data/last-good-snapshot.json in
+// the repo holds 7 source-registry records, NOT LDA filings. Comparing an
+// LDA candidate's row count against that file (7 x 5 = 35) would reject
+// every real quarter. Only a snapshot explicitly typed lda-filings, from
+// the LDA source, with LDA-shaped rows may act as a ratio/newest/schema
+// baseline. Anything else is a first LDA ingestion: judged on completeness
+// and internal consistency alone, loudly labeled, never silently compared.
+export function classifyBaseline(lastGood) {
+  if (!lastGood) return { kind: "none", isLdaBaseline: false, reason: "no baseline file; first LDA ingestion" };
+  const rows = Array.isArray(lastGood.rows) ? lastGood.rows : [];
+  const ldaShaped = rows.length > 0 && rows.every((r) => r && typeof r.id === "string" && typeof r.registrantName === "string" && typeof r.clientName === "string" && Number.isInteger(r.filingYear));
+  if (lastGood.snapshotType === LDA_SNAPSHOT_TYPE && lastGood.source?.id === "lda-gov-filings" && ldaShaped) {
+    return { kind: "lda-filings", isLdaBaseline: true, reason: `typed LDA baseline, ${rows.length} rows, scope ${lastGood.scope?.filingYear}/${lastGood.scope?.filingPeriod}` };
+  }
+  return { kind: "legacy-non-lda", isLdaBaseline: false, reason: `baseline is not a typed LDA filing snapshot (${rows.length} rows, snapshotType=${JSON.stringify(lastGood.snapshotType ?? null)}); treating as first LDA ingestion, ratio/newest/schema comparisons skipped` };
+}
+
+// The public app consumes THIS manifest, not the raw candidate. It is the
+// atomic commit point: refresh writes candidate + LDA last-good first and
+// the manifest last (temp file + rename each), so visitors either see the
+// whole previous published dataset or the whole new one, never a mixture.
+export function buildPublishedManifest(candidate) {
+  if (!candidate || candidate.snapshotType !== LDA_SNAPSHOT_TYPE) throw new Error("published manifest requires a typed lda-filings candidate");
+  return {
+    manifestType: PUBLISHED_MANIFEST_TYPE,
+    schemaVersion: 1,
+    status: "lda-refresh-published",
+    datasetVersion: candidate.datasetVersion,
+    retrievedAt: candidate.retrievedAt,
+    scope: candidate.scope,
+    rowCount: candidate.rows.length,
+    expectedCount: candidate.expectedCount,
+    newestDate: candidate.newestDate,
+    revision: candidate.revision,
+    schemaFingerprint: candidate.schemaFingerprint,
+    totals: candidate.totals,
+    totalsSemantics: "Sums of amounts as filed, amendments included as separate filings; not a deduplicated lobbying total.",
+    topClientsAsFiled: candidate.topClientsAsFiled ?? [],
+    snapshotPath: "data/lda-last-good-snapshot.json",
+    manualSources: candidate.manualSources,
   };
 }
 
@@ -377,6 +438,7 @@ export function validateCandidateSnapshot(candidate, lastGood, opts = {}) {
     }
   }
   if (candidate.rows.length === 0) errors.push("candidate snapshot is empty (0 rows)");
+  if (candidate.snapshotType !== LDA_SNAPSHOT_TYPE) errors.push(`candidate snapshotType must be "${LDA_SNAPSHOT_TYPE}", got ${JSON.stringify(candidate.snapshotType ?? null)}`);
 
   if (candidate.complete !== true) {
     errors.push(
@@ -451,7 +513,7 @@ export function validateCandidateSnapshot(candidate, lastGood, opts = {}) {
     if (Date.parse(newest) > Date.parse(now) + futureToleranceDays * 86400000) {
       errors.push(`newest record date ${newest} is in the future`);
     }
-    if (lastGood?.newestDate && newest < lastGood.newestDate) {
+    if (classifyBaseline(lastGood).isLdaBaseline && lastGood?.newestDate && newest < lastGood.newestDate) {
       errors.push(`coverage moved backwards: newest ${newest} < last good ${lastGood.newestDate}`);
     }
   }
@@ -460,7 +522,9 @@ export function validateCandidateSnapshot(candidate, lastGood, opts = {}) {
     errors.push("revision does not match row content; snapshot was altered after build");
   }
 
-  if (lastGood && Array.isArray(lastGood.rows) && lastGood.rows.length > 0 && candidate.rows.length > 0) {
+  const baseline = classifyBaseline(lastGood);
+  if (!baseline.isLdaBaseline) warnings.push(`first LDA ingestion: ${baseline.reason}`);
+  if (baseline.isLdaBaseline && candidate.rows.length > 0) {
     const ratio = candidate.rows.length / lastGood.rows.length;
     if (ratio < 1 - maxRowDropRatio) {
       errors.push(
@@ -531,6 +595,7 @@ const VALUE_FLAGS = new Set([
   "--page-size",
   "--candidate-out",
   "--last-good",
+  "--manifest-out",
 ]);
 
 // Strict argument parsing: an unknown flag is an error, not something to
@@ -547,6 +612,7 @@ export function parseRefreshArgs(argv, nowIso = new Date().toISOString()) {
     pageSize: null, // CLI picks by auth mode: 25 anonymous, 100 with a key
     candidateOut: null,
     lastGoodPath: null,
+    manifestOut: null,
     // Explicit human sign-off after reviewing an LDA schema-fingerprint
     // change. Without it, a fingerprint mismatch blocks the swap.
     acceptSchemaChange: false,
@@ -567,6 +633,7 @@ export function parseRefreshArgs(argv, nowIso = new Date().toISOString()) {
       if (arg === "--offline-fixture") opts.offlineFixture = value;
       else if (arg === "--candidate-out") opts.candidateOut = value;
       else if (arg === "--last-good") opts.lastGoodPath = value;
+      else if (arg === "--manifest-out") opts.manifestOut = value;
       else if (arg === "--year") {
         const year = Number(value);
         const currentYear = new Date(nowIso).getUTCFullYear();

@@ -398,6 +398,7 @@
   <div class="grid">
     <div class="card"><h3>In scope for the pilot</h3><p class="note">Federal lobbying Q1&ndash;Q3 2026 with the top-20 combined total and the top two spenders; 2024 historical baselines for lobbying and outside spending; the FEC lane through November 23, 2026; five named New Jersey delegation changes (Mullock NJ-2, Bennett NJ-7, Hamawy NJ-12, Booker, Mejia NJ-11); NJ ELEC statewide totals for 2024 (revised, original kept visible) and 2025; and the evidence trail, influence graph, contradiction detector, coverage gaps, and compare mode over those loaded records.</p></div>
     <div class="card"><h3>Out of scope / empty</h3><p class="note">Q4 2026 lobbying and year-end FEC figures (empty until their January 2027 deadlines); contribution amounts by politician; lobbying firms; legislation and votes; contracts; the rest of the NJ delegation beyond the five named changes; NJ state-level spenders and firms; and the ultimate sources behind the dark-money lower bound. Empty lanes stay empty &mdash; never estimated, never borrowed from another lane.</p></div>
+    <div class="card"><h3>LDA refresh status</h3><p class="note" id="lda-refresh-status" aria-live="polite">Published dataset manifest: checking data/published-dataset.json&hellip; Embedded figures above are dataset LL-2026Q3-20261228.1, retrieved December 28, 2026, until a validated LDA refresh publishes a newer manifest.</p></div>
     <div class="card"><h3>How to cite it</h3><p class="note">Cite the underlying record, not this page: open the LL-EV evidence record and follow its exact source link, or its honestly labeled verification entry point where no single exact document exists. Name the dataset version LL-2026Q3-20261228.1 so a later revision can be reconciled against what you saw.</p></div>
   </div>
 </section>
@@ -1497,6 +1498,30 @@ if (typeof document !== "undefined" && document.getElementById("analyst-form")) 
   }
 
   renderWatchlist(watchlist.length ? "Watchlist restored from this browser (" + watchlist.length + " saved)." : "");
+
+  // Published-dataset manifest: the atomic commit point written LAST by
+  // scripts/refresh.mjs. The page reads only this file to learn whether a
+  // validated LDA refresh has published; embedded figures stay the frozen
+  // manual dataset and are never silently relabeled. textContent only.
+  var refreshEl = document.getElementById("lda-refresh-status");
+  if (refreshEl && typeof fetch === "function") {
+    fetch("data/published-dataset.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("manifest HTTP " + r.status); return r.json(); })
+      .then(function (m) {
+        if (!m || m.manifestType !== "lobby-lens-published-dataset" || typeof m.datasetVersion !== "string") {
+          refreshEl.textContent = "Published dataset manifest: unreadable or wrong type. Embedded frozen dataset LL-2026Q3-20261228.1 (December 28, 2026) remains what this page shows.";
+          return;
+        }
+        if (m.status === "lda-refresh-published") {
+          refreshEl.textContent = "LDA refresh published: dataset " + m.datasetVersion + ", retrieved " + m.retrievedAt + ", " + m.rowCount + " filings, newest " + m.newestDate + ", revision " + m.revision + ". Totals are sums as filed (amendments included), not a deduplicated lobbying total. Embedded editorial figures remain labeled with their own dataset version until reconciled.";
+        } else {
+          refreshEl.textContent = "Published dataset: " + m.datasetVersion + " (" + m.status + "), retrieved " + m.retrievedAt + ". No automated LDA refresh has published yet; embedded figures are the manual frozen dataset, not live data.";
+        }
+      })
+      .catch(function () {
+        refreshEl.textContent = "Published dataset manifest could not be loaded. Embedded frozen dataset LL-2026Q3-20261228.1 (December 28, 2026) remains what this page shows; no live refresh is claimed.";
+      });
+  }
 }
 </script>
 </body>

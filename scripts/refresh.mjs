@@ -25,6 +25,8 @@ import { fileURLToPath } from "node:url";
 import {
   buildCandidateSnapshot,
   buildLdaFilingsUrl,
+  buildPublishedManifest,
+  classifyBaseline,
   decideRefresh,
   manualSourceReport,
   parseLdaPage,
@@ -54,10 +56,16 @@ Options:
   --page-size N           Rows per page, 1-100 (default 25 anonymous,
                           100 with LDA_API_KEY set; LDA.gov may cap lower,
                           completeness checks catch any shortfall).
-  --candidate-out PATH    Candidate snapshot path
-                          (default data/candidate-snapshot.json).
-  --last-good PATH        Last good snapshot path
-                          (default data/last-good-snapshot.json).
+  --candidate-out PATH    LDA candidate snapshot path
+                          (default data/lda-candidate-snapshot.json).
+  --last-good PATH        Typed LDA last-good snapshot path
+                          (default data/lda-last-good-snapshot.json).
+                          The legacy data/last-good-snapshot.json holds
+                          source-registry records, is NOT an LDA baseline,
+                          and is never compared against or overwritten.
+  --manifest-out PATH     Published dataset manifest the public app reads
+                          (default data/published-dataset.json), written
+                          last as the atomic commit point.
   --accept-schema-change  Human sign-off: accept an LDA schema-fingerprint
                           change after reviewing the new filing shape.
   --help                  This text.
@@ -175,8 +183,9 @@ async function main(argv) {
     return;
   }
 
-  const candidatePath = resolvePath(opts.candidateOut, "data/candidate-snapshot.json");
-  const lastGoodPath = resolvePath(opts.lastGoodPath, "data/last-good-snapshot.json");
+  const candidatePath = resolvePath(opts.candidateOut, "data/lda-candidate-snapshot.json");
+  const lastGoodPath = resolvePath(opts.lastGoodPath, "data/lda-last-good-snapshot.json");
+  const manifestPath = resolvePath(opts.manifestOut, "data/published-dataset.json");
   const apiKey = process.env.LDA_API_KEY || null;
 
   console.log(
@@ -187,8 +196,10 @@ async function main(argv) {
   printManualSources();
 
   const lastGood = readLastGood(lastGoodPath);
-  if (!lastGood) {
-    console.log("No last good snapshot found; this is a first run and will be judged without a baseline.");
+  const baseline = classifyBaseline(lastGood);
+  console.log(`Baseline: ${baseline.kind} — ${baseline.reason}`);
+  if (!baseline.isLdaBaseline) {
+    console.log("First LDA ingestion: completeness/internal checks only; no ratio comparison against non-LDA records.");
   }
 
   let pages;
@@ -228,7 +239,7 @@ async function main(argv) {
 
   const decision = decideRefresh(candidate, lastGood, {
     expectedScope: { filingYear: opts.filingYear, filingPeriod: opts.filingPeriod },
-    expectedSchemaFingerprint: opts.acceptSchemaChange
+    expectedSchemaFingerprint: opts.acceptSchemaChange || !baseline.isLdaBaseline
       ? null
       : (lastGood?.schemaFingerprint ?? null),
   });
@@ -246,10 +257,15 @@ async function main(argv) {
     return;
   }
 
+  // Atomic publish: data files first, manifest LAST. The public app reads
+  // only the manifest, so a crash mid-write leaves the previous published
+  // dataset fully visible; the manifest rename is the commit point.
   atomicWriteJson(candidatePath, candidate);
   atomicWriteJson(lastGoodPath, candidate);
+  atomicWriteJson(manifestPath, buildPublishedManifest(candidate));
   console.log(`OK: ${decision.message}`);
-  console.log(`Wrote ${candidatePath} and ${lastGoodPath}.`);
+  console.log(`Published dataset ${candidate.datasetVersion} retrieved ${candidate.retrievedAt}.`);
+  console.log(`Wrote ${candidatePath}, ${lastGoodPath}, and manifest ${manifestPath} (last).`);
 }
 
 main(process.argv.slice(2)).catch((err) => {
