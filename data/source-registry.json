@@ -1,1 +1,200 @@
-{"note":"Registry seeded from the live page footer (snapshot built Dec 21, 2026). retrievedAt = snapshot build date where the page states it; each record must be re-verified and re-dated on refresh. Calculations list inputs so figures reproduce.","records":[{"cadenceDays":365,"calculation":{"formula":"reported total; top-20 share = 531.2 / 4400 * 100","inputs":[531.2,4400]},"cycle":"2024","id":"opensecrets-lobbying-record-2024","publisher":"OpenSecrets","retrievedAt":"2026-12-21","supports":["$4.4B total federal lobbying 2024","top 20 = $531.2M = 12.1%"],"title":"Federal lobbying set new record in 2024","url":"https://www.opensecrets.org/news/2025/02/federal-lobbying-set-new-record-in-2024"},{"cadenceDays":365,"calculation":{"formula":"sum of loaded top-20 table","inputs":[531.2]},"cycle":"2024","id":"opensecrets-top-clients-2024","publisher":"OpenSecrets","retrievedAt":"2026-12-21","supports":["top-20 spender table"],"title":"Top lobbying clients, 2024","url":"https://www.opensecrets.org/federal-lobbying/top-clients?year=2024"},{"cadenceDays":730,"calculation":{"formula":"FEC cycle totals as published","inputs":[]},"cycle":"2023-24","id":"fec-24month-2023-2024","publisher":"Federal Election Commission","retrievedAt":"2026-12-21","supports":["campaign/PAC cycle totals"],"title":"Statistical summary of 24-month campaign activity, 2023-2024 cycle","url":"https://www.fec.gov/updates/statistical-summary-of-24-month-campaign-activity-of-the-2023-2024-election-cycle/"},{"cadenceDays":365,"calculation":{"formula":"reported outside-spending totals; dark money is a floor, not a total","inputs":[]},"cycle":"2024","id":"opensecrets-outside-spending-2024","publisher":"OpenSecrets","retrievedAt":"2026-12-21","supports":["outside spending","dark money $1B+ floor"],"title":"Outside spending by group, 2024","url":"https://www.opensecrets.org/outside-spending/by-group?cycle=2024"},{"cadenceDays":365,"calculation":{"formula":"disclosed range $1M-$5M per trade; midpoint is an estimate only","inputs":[1000000,5000000]},"cycle":"2024","id":"house-clerk-ptr-20026314","publisher":"House Clerk","retrievedAt":"2026-12-21","supports":["joint Microsoft option trades, range-disclosed"],"title":"Gottheimer Periodic Transaction Report, Nov 2024","url":"https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2024/20026314.pdf"},{"cadenceDays":365,"calculation":{"formula":"ELEC reported Trenton lobbying expenditures","inputs":[]},"cycle":"2024","id":"nj-elec-lobbying-2024","publisher":"NJ Election Law Enforcement Commission","retrievedAt":"2026-12-21","supports":["Trenton section"],"title":"New Jersey lobbying expenditures 2024","url":"https://www.elec.nj.gov/pdffiles/press_releases/pr_2025/pr_03202025.pdf"},{"cadenceDays":365,"calculation":{"formula":"tracker compilation of PTR ranges; ~$724M is range-based estimate, trackers differ","inputs":[9812,724]},"cycle":"2024","id":"capitol-trades-2024","publisher":"Capitol Trades via Motley Fool","retrievedAt":"2026-12-21","supports":["9,812 disclosed trades 2024","125 members trading"],"title":"Congressional stock trading by year","url":"https://www.fool.com/research/congressional-stock-trading-who-trades-and-makes-the-most"}]}
+{
+  "note": "Registry seeded from the live page footer (snapshot built Dec 21, 2026). retrievedAt = snapshot build date where the page states it; each record must be re-verified and re-dated on refresh. Calculations list inputs so figures reproduce.",
+  "records": [
+    {
+      "automation": "automated",
+      "cadenceDays": 7,
+      "calculation": {
+        "formula": "snapshot totals are sums of income/expenses as filed in the fetched quarter, amendments included as separate filings; not a deduplicated lobbying total. Null amount = no amount reported, never $0.",
+        "inputs": []
+      },
+      "cycle": "2026",
+      "id": "lda-gov-filings-2026",
+      "lastVerifiedAt": null,
+      "nextPeriodToVerify": "First refresh must land 2026 third_quarter complete (fetchedCount equals the API count) before any LDA figure is shown.",
+      "periodCovered": "Target scope is the latest complete quarter. At this revision (2026-12-28): 2026 first, second, and third quarters are complete; fourth quarter (Oct 1 - Dec 31) is still in progress and must not be published as a complete period.",
+      "publisher": "U.S. Senate Office of Public Records (LDA.gov)",
+      "refreshMode": "api-refresh",
+      "retrievedAt": null,
+      "snapshotRevision": null,
+      "status": "awaiting-first-successful-refresh",
+      "supports": [
+        "federal lobbying filings by registrant, client, and quarter — only after the first validated snapshot lands; until then this record supports no figure"
+      ],
+      "title": "Lobbying Disclosure Act filings API (LD-1 registrations, LD-2 quarterly reports)",
+      "url": "https://lda.gov/api/v1/filings/"
+    },
+    {
+      "automation": "manual",
+      "cadenceDays": 365,
+      "calculation": {
+        "formula": "reported total; top-20 share = 531.2 / 4400 * 100",
+        "inputs": [
+          531.2,
+          4400
+        ]
+      },
+      "cycle": "2024",
+      "id": "opensecrets-lobbying-record-2024",
+      "lastVerifiedAt": "2026-12-21",
+      "nextPeriodToVerify": "2025 full-year lobbying total (and 2026 year-to-date if OpenSecrets publishes it), verified by a human against OpenSecrets before replacing the 2024 figure.",
+      "periodCovered": "2024 full year",
+      "publisher": "OpenSecrets",
+      "refreshMode": "manual-review",
+      "retrievedAt": "2026-12-21",
+      "status": "manual-review-required",
+      "supports": [
+        "$4.4B total federal lobbying 2024",
+        "top 20 = $531.2M = 12.1%"
+      ],
+      "title": "Federal lobbying set new record in 2024",
+      "url": "https://www.opensecrets.org/news/2025/02/federal-lobbying-set-new-record-in-2024"
+    },
+    {
+      "automation": "manual",
+      "cadenceDays": 365,
+      "calculation": {
+        "formula": "sum of loaded top-20 table",
+        "inputs": [
+          531.2
+        ]
+      },
+      "cycle": "2024",
+      "id": "opensecrets-top-clients-2024",
+      "lastVerifiedAt": "2026-12-21",
+      "nextPeriodToVerify": "2025 top-clients table, re-loaded and re-summed by a human; do not carry the 2024 table forward under a 2026 label.",
+      "periodCovered": "2024 full year",
+      "publisher": "OpenSecrets",
+      "refreshMode": "manual-review",
+      "retrievedAt": "2026-12-21",
+      "status": "manual-review-required",
+      "supports": [
+        "top-20 spender table"
+      ],
+      "title": "Top lobbying clients, 2024",
+      "url": "https://www.opensecrets.org/federal-lobbying/top-clients?year=2024"
+    },
+    {
+      "automation": "manual",
+      "cadenceDays": 730,
+      "calculation": {
+        "formula": "FEC cycle totals as published",
+        "inputs": []
+      },
+      "cycle": "2023-24",
+      "id": "fec-24month-2023-2024",
+      "lastVerifiedAt": "2026-12-21",
+      "nextPeriodToVerify": "2025-2026 cycle activity as published by the FEC; the cycle is in progress at this revision, so any figure must be labeled with its as-of date, not presented as a cycle total.",
+      "periodCovered": "2023-2024 election cycle (24 months)",
+      "publisher": "Federal Election Commission",
+      "refreshMode": "manual-review",
+      "retrievedAt": "2026-12-21",
+      "status": "manual-review-required",
+      "supports": [
+        "campaign/PAC cycle totals"
+      ],
+      "title": "Statistical summary of 24-month campaign activity, 2023-2024 cycle",
+      "url": "https://www.fec.gov/updates/statistical-summary-of-24-month-campaign-activity-of-the-2023-2024-election-cycle/"
+    },
+    {
+      "automation": "manual",
+      "cadenceDays": 365,
+      "calculation": {
+        "formula": "reported outside-spending totals; dark money is a floor, not a total",
+        "inputs": []
+      },
+      "cycle": "2024",
+      "id": "opensecrets-outside-spending-2024",
+      "lastVerifiedAt": "2026-12-21",
+      "nextPeriodToVerify": "2026 cycle outside spending as published by OpenSecrets, labeled in-progress with its as-of date; dark money remains a disclosed floor, never a total.",
+      "periodCovered": "2024 election cycle",
+      "publisher": "OpenSecrets",
+      "refreshMode": "manual-review",
+      "retrievedAt": "2026-12-21",
+      "status": "manual-review-required",
+      "supports": [
+        "outside spending",
+        "dark money $1B+ floor"
+      ],
+      "title": "Outside spending by group, 2024",
+      "url": "https://www.opensecrets.org/outside-spending/by-group?cycle=2024"
+    },
+    {
+      "automation": "manual",
+      "cadenceDays": 365,
+      "calculation": {
+        "formula": "disclosed range $1M-$5M per trade; midpoint is an estimate only",
+        "inputs": [
+          1000000,
+          5000000
+        ]
+      },
+      "cycle": "2024",
+      "id": "house-clerk-ptr-20026314",
+      "lastVerifiedAt": "2026-12-21",
+      "nextPeriodToVerify": "Any 2025-2026 PTRs for tracked members, read individually by a human; ranges stay ranges, midpoints stay labeled estimates.",
+      "periodCovered": "Single Periodic Transaction Report, Nov 2024",
+      "publisher": "House Clerk",
+      "refreshMode": "manual-review",
+      "retrievedAt": "2026-12-21",
+      "status": "manual-review-required",
+      "supports": [
+        "joint Microsoft option trades, range-disclosed"
+      ],
+      "title": "Gottheimer Periodic Transaction Report, Nov 2024",
+      "url": "https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2024/20026314.pdf"
+    },
+    {
+      "automation": "manual",
+      "cadenceDays": 365,
+      "calculation": {
+        "formula": "ELEC reported Trenton lobbying expenditures",
+        "inputs": []
+      },
+      "cycle": "2024",
+      "id": "nj-elec-lobbying-2024",
+      "lastVerifiedAt": "2026-12-21",
+      "nextPeriodToVerify": "2025 ELEC lobbying expenditures when ELEC publishes them, read by a human from the ELEC release; the 2024 figure must keep its 2024 label until then.",
+      "periodCovered": "2024 full year, New Jersey state lobbying",
+      "publisher": "NJ Election Law Enforcement Commission",
+      "refreshMode": "manual-review",
+      "retrievedAt": "2026-12-21",
+      "status": "manual-review-required",
+      "supports": [
+        "Trenton section"
+      ],
+      "title": "New Jersey lobbying expenditures 2024",
+      "url": "https://www.elec.nj.gov/pdffiles/press_releases/pr_2025/pr_03202025.pdf"
+    },
+    {
+      "automation": "manual",
+      "cadenceDays": 365,
+      "calculation": {
+        "formula": "tracker compilation of PTR ranges; ~$724M is range-based estimate, trackers differ",
+        "inputs": [
+          9812,
+          724
+        ]
+      },
+      "cycle": "2024",
+      "id": "capitol-trades-2024",
+      "lastVerifiedAt": "2026-12-21",
+      "nextPeriodToVerify": "2025 tracker compilation, verified by a human and kept labeled a range-based estimate; tracker figures never replace Clerk source documents.",
+      "periodCovered": "2024 full year, tracker compilation of PTR ranges",
+      "publisher": "Capitol Trades via Motley Fool",
+      "refreshMode": "manual-review",
+      "retrievedAt": "2026-12-21",
+      "status": "manual-review-required",
+      "supports": [
+        "9,812 disclosed trades 2024",
+        "125 members trading"
+      ],
+      "title": "Congressional stock trading by year",
+      "url": "https://www.fool.com/research/congressional-stock-trading-who-trades-and-makes-the-most"
+    }
+  ],
+  "registryRevision": "2026-12-28.1",
+  "revisedAt": "2026-12-28",
+  "revisionNote": "v1.2 refresh-pipeline alignment. One automated source added (LDA.gov filings API, awaiting its first successful refresh — retrievedAt stays null until a snapshot actually lands). Every other record is manual-review: figures below were verified at their retrievedAt date and are NOT refreshed by the automated job. Periods are stated as covered, not as current: a 2024 record in December 2026 is a 2024 record, and the nextPeriodToVerify field names what a human must check before any figure is presented as up to date.",
+  "schemaVersion": 1
+}

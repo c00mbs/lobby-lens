@@ -143,6 +143,7 @@
       <a href="#dark-money">Dark money</a>
       <a href="#trenton">Trenton</a>
       <a href="#watchlist">Watchlist</a>
+      <a href="#pilot-scope">Pilot scope</a>
       <a href="#sources">Sources &amp; versioning</a>
     </nav>
   </div>
@@ -153,17 +154,17 @@
 
 <section id="headline" aria-labelledby="headline-h">
   <h2 id="headline-h">2026 federal lobbying, January&ndash;September</h2>
-  <p class="sub">Q1&ndash;Q3 2026 filings, as reported by OpenSecrets on November 12, 2026. The annual total is rounded in the source, so every share computed from it is labeled approximate.</p>
+  <p class="sub">Q1&ndash;Q3 2026 filings, as reported by OpenSecrets on November 12, 2026. The annual total is rounded in the source, so every share computed from it is labeled approximate. An average daily equivalent is a period total divided by the days in that period; it is not spending on any actual day.</p>
   <div class="grid">
     <div class="card gold">
       <p class="label">Federal lobbying, Jan&ndash;Sep 2026</p>
       <p class="stat">~$4.1B</p>
-      <p class="note"><span class="state">Directly documented</span> Rounded total as reported. Per day: ~$4,100M &divide; 273 days &asymp; <strong>$15.02M per day</strong> <span class="state calc">Calculated from documented figures</span></p>
+      <p class="note"><span class="state">Directly documented</span> Rounded total as reported. Average daily equivalent: ~$4,100M &divide; 273 days &asymp; <strong>$15.02M average daily equivalent</strong> <span class="state calc">Calculated from documented figures</span></p>
     </div>
     <div class="card">
       <p class="label">Top 20 spenders combined</p>
       <p class="stat">$365.67M</p>
-      <p class="note"><span class="state">Directly documented</span> Share: $365.67M &divide; ~$4,100M &asymp; <strong>~8.9%</strong> — approximate, because the denominator is rounded. Per day: $365.67M &divide; 273 days &asymp; $1.34M per day. <span class="state calc">Calculated from documented figures</span></p>
+      <p class="note"><span class="state">Directly documented</span> Share: $365.67M &divide; ~$4,100M &asymp; <strong>~8.9%</strong> — approximate, because the denominator is rounded. Average daily equivalent: $365.67M &divide; 273 days &asymp; $1.34M average daily equivalent. <span class="state calc">Calculated from documented figures</span></p>
     </div>
     <div class="card">
       <p class="label">National Association of Realtors</p>
@@ -211,7 +212,7 @@
 
 <section id="evidence" aria-labelledby="evidence-h">
   <h2 id="evidence-h">Evidence states — no invented precision</h2>
-  <p class="sub">Every claim on this page carries one of five states. There is no numeric score attached to a claim: a number would imply a measurement that was never taken.</p>
+  <p class="sub">Every claim on this page carries one of five states. There is no numeric score attached to a claim: a number would imply a measurement that was never taken. No investigative priority score is calculated in this version; if one is ever added, that is its only name, and it would mean only the order in which open questions are worth investigating next &mdash; never a probability, never an influence finding.</p>
   <div class="grid">
     <div class="card"><p><span class="state">Directly documented</span></p><p class="note">Stated in a named source record loaded for this version.</p></div>
     <div class="card"><p><span class="state calc">Calculated from documented figures</span></p><p class="note">Arithmetic on documented figures, always shown with its denominator.</p></div>
@@ -310,7 +311,7 @@
   <p class="sub">Saved only in this browser, on this device (localStorage). Nothing is sent anywhere, and clearing below removes it completely.</p>
   <form id="watchlist-form">
     <label for="watchlist-input">Add a name to watch</label>
-    <input type="text" id="watchlist-input" autocomplete="off" placeholder="e.g. Booker (U.S. Senate, NJ)">
+    <input type="text" id="watchlist-input" autocomplete="off" maxlength="80" placeholder="e.g. Booker (U.S. Senate, NJ)">
     <div class="row">
       <button type="submit">Add to watchlist</button>
       <button type="button" class="secondary" id="watchlist-clear">Clear watchlist</button>
@@ -391,19 +392,29 @@
   <noscript><p class="empty">Compare mode needs JavaScript. Default pair: National Association of Realtors $57.44M vs. U.S. Chamber of Commerce $53.18M, Q1&ndash;Q3 2026 &mdash; a $4.26M difference.</p></noscript>
 </section>
 
+<section id="pilot-scope" aria-labelledby="pilot-scope-h">
+  <h2 id="pilot-scope-h">Pilot scope — what this version is, and is not</h2>
+  <p class="sub">Dataset version <strong>LL-2026Q3-20261228.1</strong> (Lobby Lens v1.2, December 28, 2026). Figures are frozen as loaded in this version; a newer filing does not silently rewrite this page.</p>
+  <div class="grid">
+    <div class="card"><h3>In scope for the pilot</h3><p class="note">Federal lobbying Q1&ndash;Q3 2026 with the top-20 combined total and the top two spenders; 2024 historical baselines for lobbying and outside spending; the FEC lane through November 23, 2026; five named New Jersey delegation changes (Mullock NJ-2, Bennett NJ-7, Hamawy NJ-12, Booker, Mejia NJ-11); NJ ELEC statewide totals for 2024 (revised, original kept visible) and 2025; and the evidence trail, influence graph, contradiction detector, coverage gaps, and compare mode over those loaded records.</p></div>
+    <div class="card"><h3>Out of scope / empty</h3><p class="note">Q4 2026 lobbying and year-end FEC figures (empty until their January 2027 deadlines); contribution amounts by politician; lobbying firms; legislation and votes; contracts; the rest of the NJ delegation beyond the five named changes; NJ state-level spenders and firms; and the ultimate sources behind the dark-money lower bound. Empty lanes stay empty &mdash; never estimated, never borrowed from another lane.</p></div>
+    <div class="card"><h3>How to cite it</h3><p class="note">Cite the underlying record, not this page: open the LL-EV evidence record and follow its exact source link, or its honestly labeled verification entry point where no single exact document exists. Name the dataset version LL-2026Q3-20261228.1 so a later revision can be reconciled against what you saw.</p></div>
+  </div>
+</section>
+
 <section id="sources" aria-labelledby="sources-h">
   <h2 id="sources-h">Sources &amp; versioning</h2>
-  <p class="sub">Version: v1.1 (Evidence Trail, Influence Graph, Contradiction Detector, Coverage, Compare), December 28, 2026, built on the remediation build of the same date. Figures are frozen as loaded below; a newer filing does not silently rewrite this page.</p>
+  <p class="sub">Version: v1.2, December 28, 2026. Dataset version LL-2026Q3-20261228.1. Every LL-EV record carries an exact source link, or an honestly labeled verification entry point where no single exact document exists &mdash; no bare homepage where an exact source exists. Figures are frozen as loaded below; a newer filing does not silently rewrite this page.</p>
   <div class="table-scroll">
   <table>
     <caption>Source register for this version</caption>
     <thead><tr><th scope="col">Source</th><th scope="col">Period covered</th><th scope="col">Publication / retrieval / revision</th><th scope="col">URL</th></tr></thead>
     <tbody>
-      <tr><td>OpenSecrets (federal lobbying totals)</td><td>Q1&ndash;Q3 2026; 2024 baseline; 2024 outside spending</td><td>Published November 12, 2026; loaded December 28, 2026</td><td><a href="https://www.opensecrets.org">opensecrets.org</a></td></tr>
-      <tr><td>Lobbying Disclosure Act filings</td><td>Q1&ndash;Q3 2026 loaded; Q4 due Jan 20, 2027</td><td>Quarterly filings; retrieved for this version December 28, 2026</td><td><a href="https://lda.gov">lda.gov</a></td></tr>
-      <tr><td>Federal Election Commission</td><td>Campaign data through November 23, 2026; year-end due Jan 31, 2027</td><td>Retrieved for this version December 28, 2026</td><td><a href="https://www.fec.gov">fec.gov</a></td></tr>
-      <tr><td>NJ Election Law Enforcement Commission</td><td>2024 (revised) and 2025 state lobbying</td><td>2024 revised from $103.01M to $104.93M; loaded December 28, 2026</td><td><a href="https://www.elec.nj.gov">elec.nj.gov</a></td></tr>
-      <tr><td>Clerk of the U.S. House</td><td>Delegation status; Mejia oath April 20, 2026; seats January 3, 2027</td><td>Retrieved for this version December 28, 2026</td><td><a href="https://clerk.house.gov">clerk.house.gov</a></td></tr>
+      <tr><td>OpenSecrets (federal lobbying totals)</td><td>Q1&ndash;Q3 2026; 2024 baseline; 2024 outside spending</td><td>Published November 12, 2026; loaded December 28, 2026</td><td><a href="https://www.opensecrets.org/news/2026/11/lobbying-spending-hits-q3-high-remains-on-pace-for-another-record-year/">OpenSecrets Nov 12, 2026 article (exact)</a></td></tr>
+      <tr><td>Lobbying Disclosure Act filings</td><td>Q1&ndash;Q3 2026 loaded; Q4 due Jan 20, 2027</td><td>Quarterly filings; retrieved for this version December 28, 2026</td><td><a href="https://lda.gov/filings/public/filing/search/?report_year=2026&amp;search=search">LDA filing search query, 2026 (verification entry point)</a></td></tr>
+      <tr><td>Federal Election Commission</td><td>Campaign data through November 23, 2026; year-end due Jan 31, 2027</td><td>Retrieved for this version December 28, 2026</td><td><a href="https://www.fec.gov/data/browse-data/">FEC browse campaign finance data (verification entry point)</a></td></tr>
+      <tr><td>NJ Election Law Enforcement Commission</td><td>2024 (revised) and 2025 state lobbying</td><td>2024 revised from $103.01M to $104.93M; loaded December 28, 2026</td><td><a href="https://www.elec.nj.gov/pdffiles/press_releases/pr_2026/pr_05042026.pdf">NJ ELEC May 4, 2026 release (exact document)</a></td></tr>
+      <tr><td>Clerk of the U.S. House</td><td>Delegation status; Mejia oath April 20, 2026; seats January 3, 2027</td><td>Retrieved for this version December 28, 2026</td><td><a href="https://clerk.house.gov/member_info/UOLM-120.pdf">House Clerk 120th Congress list, Dec 17, 2026 (exact document)</a></td></tr>
     </tbody>
   </table>
   </div>
@@ -418,7 +429,7 @@
   <div class="wrap">
     <p>Money moves power. Lobby Lens proves where it moved — and says so when the records do not.</p>
     <p><span class="signature">Stephanie</span></p>
-    <p class="note" style="color:var(--platinum-dim)">Lobby Lens &middot; v1.1, December 28, 2026 &middot; Q4 2026 and year-end FEC figures intentionally empty until their January 2027 deadlines.</p>
+    <p class="note" style="color:var(--platinum-dim)">Lobby Lens &middot; v1.2 &middot; dataset LL-2026Q3-20261228.1, December 28, 2026 &middot; Q4 2026 and year-end FEC figures intentionally empty until their January 2027 deadlines.</p>
   </div>
 </footer>
 <script id="app-logic">
@@ -442,15 +453,16 @@ var LOADED_SCOPE = [
   "NJ delegation: Mullock NJ-2, Bennett NJ-7, Hamawy NJ-12 (seat January 3, 2027), Booker reelected, Mejia NJ-11",
   "NJ ELEC state lobbying: 2024 revised $104.93M (original $103.01M), 2025 $110.56M",
   "Evidence grader checklist, alerts status, sources and versioning",
-  "v1.1: Evidence Trail (LL-EV IDs), Influence Graph, Contradiction Detector, Coverage gaps, Compare mode"
+  "v1.2: Evidence Trail (LL-EV IDs) with exact source links, Influence Graph, Contradiction Detector, Coverage gaps, Compare mode, pilot scope; dataset LL-2026Q3-20261228.1"
 ];
 
+var DATASET_VERSION = "LL-2026Q3-20261228.1";
 var SOURCES = {
-  opensecrets: { label: "OpenSecrets", url: "https://www.opensecrets.org" },
-  lda: { label: "Lobbying Disclosure Act filings (lda.gov)", url: "https://lda.gov" },
-  fec: { label: "Federal Election Commission (fec.gov)", url: "https://www.fec.gov" },
-  elec: { label: "NJ ELEC (elec.nj.gov)", url: "https://www.elec.nj.gov" },
-  clerk: { label: "Clerk of the U.S. House (clerk.house.gov)", url: "https://clerk.house.gov" }
+  opensecrets: { label: "OpenSecrets, Nov 12, 2026 article (exact)", url: "https://www.opensecrets.org/news/2026/11/lobbying-spending-hits-q3-high-remains-on-pace-for-another-record-year/" },
+  lda: { label: "LDA filing search query, 2026 (verification entry point)", url: "https://lda.gov/filings/public/filing/search/?report_year=2026&search=search" },
+  fec: { label: "FEC browse campaign finance data (verification entry point)", url: "https://www.fec.gov/data/browse-data/" },
+  elec: { label: "NJ ELEC May 4, 2026 release (exact document)", url: "https://www.elec.nj.gov/pdffiles/press_releases/pr_2026/pr_05042026.pdf" },
+  clerk: { label: "House Clerk 120th Congress list, Dec 17, 2026 (exact document)", url: "https://clerk.house.gov/member_info/UOLM-120.pdf" }
 };
 
 var ENTITIES = {
@@ -468,6 +480,14 @@ function escapeHtml(value) {
   return String(value == null ? "" : value)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/* Source-link allowlist: https URLs and in-page anchors only. Anything else
+   (javascript:, data:, protocol-relative) falls back to the sources section. */
+function safeSourceUrl(url) {
+  var u = String(url == null ? "" : url).trim();
+  if (/^https:\/\//i.test(u) || /^#[a-z][a-z0-9-]*$/i.test(u)) return u;
+  return "#sources";
 }
 
 function calculateShare(partM, totalM) {
@@ -506,10 +526,21 @@ async function copyText(text, clipboard) {
   }
 }
 
+var WATCHLIST_MAX_ITEMS = 50;
+var WATCHLIST_MAX_NAME_LENGTH = 80;
+/* Allowlist: letters, numbers, spaces, and . , ' ( ) - only. Markup, quotes,
+   slashes, and control characters are rejected, never stored. */
+var WATCHLIST_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 .,\'()\-]*$/;
+function isValidWatchlistName(name) {
+  var clean = String(name == null ? "" : name).trim();
+  return clean.length >= 1 && clean.length <= WATCHLIST_MAX_NAME_LENGTH &&
+    WATCHLIST_NAME_PATTERN.test(clean);
+}
 function addToWatchlist(list, name) {
   var clean = String(name || "").trim();
-  var out = Array.isArray(list) ? list.slice() : [];
-  if (!clean) return out;
+  var out = Array.isArray(list) ? list.slice(0, WATCHLIST_MAX_ITEMS) : [];
+  if (!isValidWatchlistName(clean)) return out;
+  if (out.length >= WATCHLIST_MAX_ITEMS) return out;
   var exists = out.some(function (item) { return item.toLowerCase() === clean.toLowerCase(); });
   if (!exists) out.push(clean);
   return out;
@@ -520,7 +551,17 @@ function parseWatchlist(raw) {
   try {
     var parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(function (item) { return typeof item === "string" && item.trim(); });
+    var seen = {}, out = [];
+    parsed.forEach(function (item) {
+      if (typeof item !== "string") return;
+      var clean = item.trim();
+      if (!isValidWatchlistName(clean)) return;
+      var key = clean.toLowerCase();
+      if (seen[key]) return;
+      seen[key] = true;
+      if (out.length < WATCHLIST_MAX_ITEMS) out.push(clean);
+    });
+    return out;
   } catch (err) { return []; }
 }
 
@@ -549,7 +590,7 @@ var TOPIC_RULES = [
   ["delegation", /\b(delegation|member[- ]elect|seats? (on|in)|january 3|reelected|oath|sworn in)\b/i],
   ["baseline-2024", /\b2024\b/],
   ["top-spenders", /\b(top 20|top twenty|biggest spender|largest spender|who spent (the )?most)\b/i],
-  ["lobbying-total", /\b(federal lobbying|lobbying total|total lobbying|per day|how much (was spent|lobbying)|4\.1 ?b)/i],
+  ["lobbying-total", /\b(federal lobbying|lobbying total|total lobbying|per day|average daily|how much (was spent|lobbying)|4\.1 ?b)/i],
   ["grader", /\b(grader|checklist|evidence requirements?)\b/i],
   ["alerts", /\b(alerts|alert me|notify|notification|live updates?)\b/i],
   ["sources", /\b(sources?|citation|where (does|did) (this|that|it) come from)\b/i],
@@ -698,14 +739,14 @@ function analyzeQuery(query, state) {
   once("lobbying-total", function () {
     result.recordsMatched.push("Federal lobbying Q1-Q3 2026 (OpenSecrets, Nov 12, 2026)");
     result.established.push("Federal lobbying January-September 2026 was ~$4.1B (rounded total as reported).");
-    result.calculated.push("Per day: ~$4,100M / 273 days = ~$" + perDay(4100, 273).toFixed(2) + "M per day (approximate; rounded denominator).");
+    result.calculated.push("Average daily equivalent: ~$4,100M / 273 days = ~$" + perDay(4100, 273).toFixed(2) + "M average daily equivalent (approximate; rounded denominator).");
     addSource("opensecrets"); addSource("lda");
   });
   once("top-spenders", function () {
     result.recordsMatched.push("Top 20 spenders Q1-Q3 2026", "National Association of Realtors", "U.S. Chamber of Commerce");
     result.established.push("Top 20 spenders combined: $365.67M. Largest: National Association of Realtors, $57.44M. Second: U.S. Chamber of Commerce, $53.18M.");
     result.calculated.push("Top-20 share: $365.67M / ~$4,100M = ~" + calculateShare(365.67, 4100).toFixed(1) +
-      "% (approximate; rounded denominator). Top-20 per day: $365.67M / 273 days = ~$" + perDay(365.67, 273).toFixed(2) + "M per day.");
+      "% (approximate; rounded denominator). Top-20 average daily equivalent: $365.67M / 273 days = ~$" + perDay(365.67, 273).toFixed(2) + "M average daily equivalent.");
     addSource("opensecrets"); addSource("lda");
   });
   once("spending", function () {
@@ -718,7 +759,7 @@ function analyzeQuery(query, state) {
         result.recordsMatched.push(e.name + " Q1-Q3 2026");
         result.established.push(e.name + " spent " + fmtM(e.amountM) + " on federal lobbying in Q1-Q3 2026.");
         result.calculated.push("Share: " + fmtM(e.amountM) + " / ~$4,100M = ~" + calculateShare(e.amountM, 4100).toFixed(2) +
-          "% (approximate; rounded denominator). Per day: " + fmtM(e.amountM) + " / 273 days = ~$" + perDay(e.amountM, 273).toFixed(2) + "M per day.");
+          "% (approximate; rounded denominator). Average daily equivalent: " + fmtM(e.amountM) + " / 273 days = ~$" + perDay(e.amountM, 273).toFixed(2) + "M average daily equivalent.");
         addSource("opensecrets"); addSource("lda");
       }
     });
@@ -799,7 +840,7 @@ function analyzeQuery(query, state) {
   });
   once("sources", function () {
     result.recordsMatched.push("Source register (this page)");
-    result.established.push("Sources: OpenSecrets (published Nov 12, 2026), LDA filings, FEC through Nov 23, 2026, NJ ELEC (2024 revised), Clerk of the House. Version frozen December 28, 2026.");
+    result.established.push("Sources: OpenSecrets (published Nov 12, 2026), LDA filings, FEC through Nov 23, 2026, NJ ELEC (2024 revised), Clerk of the House. Dataset LL-2026Q3-20261228.1 frozen December 28, 2026.");
     ["opensecrets", "lda", "fec", "elec", "clerk"].forEach(addSource);
   });
 
@@ -833,97 +874,113 @@ function analyzeQuery(query, state) {
 var LAST_REVIEWED = "December 28, 2026";
 var EVIDENCE_TRAIL = [
   { id: "LL-EV-000001", title: "Federal lobbying total, Jan-Sep 2026 (~$4.1B)", amountM: 4100,
-    source: "OpenSecrets (published November 12, 2026)", period: "Q1-Q3 2026 (273 days)",
+    source: "OpenSecrets (published November 12, 2026)",
+    sourceUrl: "https://www.opensecrets.org/news/2026/11/lobbying-spending-hits-q3-high-remains-on-pace-for-another-record-year/", sourceLabel: "OpenSecrets, Nov 12, 2026: Lobbying spending hits Q3 high (exact article)", period: "Q1-Q3 2026 (273 days)",
     summary: "Rounded total as reported. Because the denominator is rounded, every share computed from it is approximate.",
-    calculation: "Per day: ~$4,100M / 273 days = ~$15.02M per day.",
+    calculation: "Average daily equivalent: ~$4,100M / 273 days = ~$15.02M average daily equivalent.",
     supporting: ["LL-EV-000002"], contradicting: ["LL-EV-000005"],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] },
   { id: "LL-EV-000002", title: "Top 20 federal lobbying spenders combined ($365.67M)", amountM: 365.67,
-    source: "OpenSecrets (published November 12, 2026)", period: "Q1-Q3 2026 (273 days)",
+    source: "OpenSecrets (published November 12, 2026)",
+    sourceUrl: "https://lda.gov/filings/public/filing/search/?report_year=2026&search=search", sourceLabel: "LDA filing search query, 2026 reports (verification entry point: sum Q1-Q3 reports for the top-20 total)", period: "Q1-Q3 2026 (273 days)",
     summary: "Combined Q1-Q3 2026 lobbying spend of the top 20 spenders in the loaded set.",
-    calculation: "Share: $365.67M / ~$4,100M = ~8.9% (approximate; rounded denominator). Per day: $365.67M / 273 days = ~$1.34M per day.",
+    calculation: "Share: $365.67M / ~$4,100M = ~8.9% (approximate; rounded denominator). Average daily equivalent: $365.67M / 273 days = ~$1.34M average daily equivalent.",
     supporting: ["LL-EV-000001", "LL-EV-000003", "LL-EV-000004"], contradicting: ["LL-EV-000007"],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["top20"] },
   { id: "LL-EV-000003", title: "National Association of Realtors lobbying ($57.44M)", amountM: 57.44,
-    source: "OpenSecrets (published November 12, 2026)", period: "Q1-Q3 2026",
+    source: "OpenSecrets (published November 12, 2026)",
+    sourceUrl: "https://lda.gov/filings/public/filing/search/?registrant=National+Association+of+Realtors&report_year=2026&search=search", sourceLabel: "LDA filing search query: National Association of Realtors, 2026 reports (verification entry point; Q1-Q3 reports)", period: "Q1-Q3 2026",
     summary: "Largest single spender in the loaded Q1-Q3 2026 set. No lobbying firm for this spender is loaded.",
     calculation: "None on this record; the gap to the second spender is calculated on LL-EV-000004.",
     supporting: ["LL-EV-000002"], contradicting: [],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["realtors"] },
   { id: "LL-EV-000004", title: "U.S. Chamber of Commerce lobbying ($53.18M)", amountM: 53.18,
-    source: "OpenSecrets (published November 12, 2026)", period: "Q1-Q3 2026",
+    source: "OpenSecrets (published November 12, 2026)",
+    sourceUrl: "https://lda.gov/filings/public/filing/search/?registrant=Chamber+of+Commerce+of+the+U.S.A.&report_year=2026&search=search", sourceLabel: "LDA filing search query: Chamber of Commerce of the U.S.A., 2026 reports (verification entry point; Q1-Q3 reports)", period: "Q1-Q3 2026",
     summary: "Second-largest spender in the loaded Q1-Q3 2026 set. No lobbying firm for this spender is loaded.",
     calculation: "$57.44M - $53.18M = $4.26M behind the National Association of Realtors.",
     supporting: ["LL-EV-000002", "LL-EV-000003"], contradicting: [],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["chamber"] },
   { id: "LL-EV-000005", title: "Q4 2026 federal lobbying: empty", amountM: null,
-    source: "Lobbying Disclosure Act filings (lda.gov)", period: "Q4 2026; filings due January 20, 2027",
+    source: "Lobbying Disclosure Act filings (lda.gov)",
+    sourceUrl: "https://lda.gov/filings/public/filing/search/?report_period=fourth_quarter&report_year=2026&search=search", sourceLabel: "LDA filing search query: Q4 2026 reports (verification entry point; empty in this dataset version)", period: "Q4 2026; filings due January 20, 2027",
     summary: "No Q4 figure is loaded or estimated. The space stays empty until Q4 filings are due and processed.",
     calculation: "None. An annual 2026 total cannot be calculated from Q1-Q3 alone without inventing Q4.",
     supporting: [], contradicting: ["LL-EV-000001"],
     status: "Not established", lastReviewed: LAST_REVIEWED, entities: [] },
   { id: "LL-EV-000006", title: "FEC campaign data loaded through November 23, 2026", amountM: null,
-    source: "Federal Election Commission (fec.gov)", period: "Through November 23, 2026; year-end due January 31, 2027",
+    source: "Federal Election Commission (fec.gov)",
+    sourceUrl: "https://www.fec.gov/data/browse-data/", sourceLabel: "FEC campaign finance data: browse data (verification entry point)", period: "Through November 23, 2026; year-end due January 31, 2027",
     summary: "The campaign/contributions lane exists for officeholders with existing filings, but contribution amounts by politician are not loaded in this version, and year-end figures are empty.",
     calculation: "None. No per-politician contribution amount is loaded to calculate from.",
     supporting: ["LL-EV-000009", "LL-EV-000010"], contradicting: [],
     status: "Partially supported", lastReviewed: LAST_REVIEWED, entities: ["booker", "mejia"] },
   { id: "LL-EV-000007", title: "2024 historical baseline: top 20 spenders ($531.2M)", amountM: 531.2,
-    source: "OpenSecrets", period: "Full-year 2024",
+    source: "OpenSecrets",
+    sourceUrl: "https://www.opensecrets.org/news/2025/02/federal-lobbying-set-new-record-in-2024", sourceLabel: "OpenSecrets: Federal lobbying set new record in 2024 (verification entry point for the 2024 baseline)", period: "Full-year 2024",
     summary: "Historical baseline only. A full year is not directly comparable to Q1-Q3 2026, so no growth or decline claim is drawn from the pair.",
     calculation: "None drawn. Subtracting a nine-month figure from a full-year figure would manufacture a trend.",
     supporting: [], contradicting: ["LL-EV-000002"],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["top20"] },
   { id: "LL-EV-000008", title: "NJ members-elect seat January 3, 2027; committees unassigned; donor files empty", amountM: null,
-    source: "Clerk of the U.S. House (clerk.house.gov)", period: "Status as loaded December 28, 2026; seats January 3, 2027",
+    source: "Clerk of the U.S. House (clerk.house.gov)",
+    sourceUrl: "https://clerk.house.gov/member_info/UOLM-120.pdf", sourceLabel: "House Clerk: Unofficial List of Members, 120th Congress, Dec 17, 2026 (exact document)", period: "Status as loaded December 28, 2026; seats January 3, 2027",
     summary: "Mullock (NJ-2), Bennett (NJ-7), and Hamawy (NJ-12) are members-elect. Committee assignments are unassigned and no donor record is shown or implied for them until filings exist.",
     calculation: "Committee assignments are listed for 1 of the 5 named officeholders and members-elect on this page (1/5 = 20%), shown only with its numerator and denominator.",
     supporting: ["LL-EV-000009"], contradicting: [],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["mullock", "bennett", "hamawy"] },
   { id: "LL-EV-000009", title: "Mejia (NJ-11) took the oath April 20, 2026; committees Homeland Security and Small Business", amountM: null,
-    source: "Clerk of the U.S. House (clerk.house.gov)", period: "Oath April 20, 2026; status as loaded December 28, 2026",
+    source: "Clerk of the U.S. House (clerk.house.gov)",
+    sourceUrl: "https://clerk.house.gov/Members/M001246", sourceLabel: "House Clerk member profile: Mejia, NJ-11 (exact profile; oath and committees)", period: "Oath April 20, 2026; status as loaded December 28, 2026",
     summary: "Mejia is the one named officeholder on this page with committee assignments listed in the loaded set. The donor lane is the existing FEC filings lane through November 23, 2026; amounts are not loaded.",
     calculation: "None.",
     supporting: ["LL-EV-000006", "LL-EV-000008"], contradicting: [],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: ["mejia"] },
   { id: "LL-EV-000010", title: "Booker (U.S. Senate, NJ) reelected; committees not restated in this loaded set", amountM: null,
-    source: "Clerk of the U.S. House (clerk.house.gov); FEC lane through November 23, 2026", period: "Status as loaded December 28, 2026",
+    source: "Clerk of the U.S. House (clerk.house.gov); FEC lane through November 23, 2026",
+    sourceUrl: "https://www.fec.gov/data/candidate/S4NJ00185/?cycle=2026&election_full=false&tab=filings", sourceLabel: "FEC candidate filings: Booker, U.S. Senate NJ, 2026 cycle (exact candidate page)", period: "Status as loaded December 28, 2026",
     summary: "Reelection is documented in the loaded set. Committee assignments are not restated here and are labeled as such rather than filled from memory.",
     calculation: "None.",
     supporting: ["LL-EV-000006"], contradicting: [],
     status: "Partially supported", lastReviewed: LAST_REVIEWED, entities: ["booker"] },
   { id: "LL-EV-000011", title: "Outside spending, 2024 ($4.46B)", amountM: 4460,
-    source: "OpenSecrets", period: "2024 cycle",
+    source: "OpenSecrets",
+    sourceUrl: "https://www.opensecrets.org/news/2024/11/outside-spending-on-2024-elections-shatters-records-fueled-by-billion-dollar-dark-money-infusion/", sourceLabel: "OpenSecrets: Outside spending on 2024 elections shatters records (exact article)", period: "2024 cycle",
     summary: "Total outside spending in the 2024 cycle in the loaded set. Outside spending is not all dark money; the lanes are kept apart on this page.",
     calculation: "None on this record; the lower-bound share is calculated on LL-EV-000012.",
     supporting: ["LL-EV-000012"], contradicting: [],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] },
   { id: "LL-EV-000012", title: "Shell-company / dark-money portion, 2024 (>$1.3B, lower bound)", amountM: 1300,
-    source: "OpenSecrets", period: "2024 cycle",
+    source: "OpenSecrets",
+    sourceUrl: "https://www.opensecrets.org/news/2024/11/outside-spending-on-2024-elections-shatters-records-fueled-by-billion-dollar-dark-money-infusion/", sourceLabel: "OpenSecrets 2024 outside-spending article (verification entry point for the shell-company / dark-money lower bound)", period: "2024 cycle",
     summary: "A lower bound, not a total: at least this much arrived through shell companies or undisclosed channels. The ultimate source is undisclosed even where the immediate source is named in a filing.",
     calculation: ">$1,300M / $4,460M = more than ~29.1% of outside spending, also a lower bound.",
     supporting: ["LL-EV-000011"], contradicting: [],
     status: "Partially supported", lastReviewed: LAST_REVIEWED, entities: [] },
   { id: "LL-EV-000013", title: "NJ ELEC state lobbying, 2024 revised ($104.93M)", amountM: 104.93,
-    source: "NJ Election Law Enforcement Commission (elec.nj.gov)", period: "2024, revised figure",
+    source: "NJ Election Law Enforcement Commission (elec.nj.gov)",
+    sourceUrl: "https://www.elec.nj.gov/pdffiles/press_releases/pr_2026/pr_05042026.pdf", sourceLabel: "NJ ELEC, May 4, 2026: 2025 lobbying release, Table 1 with revised 2024 total (exact document)", period: "2024, revised figure",
     summary: "Revised 2024 total. Use this figure for current comparisons; the original is kept visible on LL-EV-000014 so older citations can be reconciled.",
     calculation: "Revision size: $104.93M - $103.01M = $1.92M.",
     supporting: ["LL-EV-000015"], contradicting: ["LL-EV-000014"],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] },
   { id: "LL-EV-000014", title: "NJ ELEC state lobbying, 2024 original ($103.01M, superseded)", amountM: 103.01,
-    source: "NJ Election Law Enforcement Commission (elec.nj.gov)", period: "2024, original figure (superseded by revision)",
+    source: "NJ Election Law Enforcement Commission (elec.nj.gov)",
+    sourceUrl: "https://www.elec.nj.gov/pdffiles/press_releases/pr_2025/pr_03202025.pdf", sourceLabel: "NJ ELEC, Mar 20, 2025: 2024 lobbying release with original $103.01M total (exact document)", period: "2024, original figure (superseded by revision)",
     summary: "The originally published 2024 figure, superseded by the revised $104.93M. Kept visible for reconciliation; do not use it for current comparisons.",
     calculation: "$104.93M - $103.01M = $1.92M revision (see LL-EV-000013).",
     supporting: [], contradicting: ["LL-EV-000013"],
     status: "Partially supported", lastReviewed: LAST_REVIEWED, entities: [] },
   { id: "LL-EV-000015", title: "NJ ELEC state lobbying, 2025 ($110.56M)", amountM: 110.56,
-    source: "NJ Election Law Enforcement Commission (elec.nj.gov)", period: "2025",
+    source: "NJ Election Law Enforcement Commission (elec.nj.gov)",
+    sourceUrl: "https://www.elec.nj.gov/pdffiles/press_releases/pr_2026/pr_05042026.pdf", sourceLabel: "NJ ELEC, May 4, 2026: New Jersey lobbying expenditures top $110 million for first time, 2025 (exact document)", period: "2025",
     summary: "2025 state lobbying total in the loaded set.",
     calculation: "Against revised 2024: $110.56M - $104.93M = $5.63M higher.",
     supporting: ["LL-EV-000013"], contradicting: [],
     status: "Directly documented", lastReviewed: LAST_REVIEWED, entities: [] },
   { id: "LL-EV-000016", title: "Evidence grader reports marks, not findings", amountM: null,
-    source: "This page (donor-to-vote checklist)", period: "Method, v1.1 December 28, 2026",
+    source: "This page (donor-to-vote checklist)",
+    sourceUrl: "#grader", sourceLabel: "This page: evidence grader checklist (exact section)", period: "Method, v1.2 December 28, 2026; dataset LL-2026Q3-20261228.1",
     summary: "The grader records which of five evidence requirements the reader marked present. All five marked still does not establish that money caused a vote; cite the underlying records, not the checklist.",
     calculation: "Count of marked requirements out of 5, reported as a count with its denominator.",
     supporting: [], contradicting: [],
@@ -944,10 +1001,12 @@ function validateEvidenceTrail(trail) {
     if (!/^LL-EV-\d{6}$/.test(rec.id || "")) problems.push("bad id: " + rec.id);
     if (seen[rec.id]) problems.push("duplicate id: " + rec.id);
     seen[rec.id] = true;
-    ["title", "source", "period", "summary", "calculation", "status", "lastReviewed"].forEach(function (f) {
+    ["title", "source", "sourceUrl", "sourceLabel", "period", "summary", "calculation", "status", "lastReviewed"].forEach(function (f) {
       if (!rec[f] || !String(rec[f]).trim()) problems.push(rec.id + " missing " + f);
     });
     if (EVIDENCE_STATES.indexOf(rec.status) === -1) problems.push(rec.id + " status not an evidence state: " + rec.status);
+    if (rec.sourceUrl && safeSourceUrl(rec.sourceUrl) !== rec.sourceUrl) problems.push(rec.id + " sourceUrl not allowlisted: " + rec.sourceUrl);
+    if (rec.sourceUrl && /^https:\/\/[^/]+\/?$/.test(rec.sourceUrl)) problems.push(rec.id + " sourceUrl is a bare homepage: " + rec.sourceUrl);
     (rec.supporting || []).concat(rec.contradicting || []).forEach(function (ref) {
       if (!evidenceById(ref) && !(trail || []).some(function (r) { return r.id === ref; })) {
         problems.push(rec.id + " references unknown record " + ref);
@@ -1059,7 +1118,10 @@ function detectContradictions() {
     { id: "LL-CON-007", title: "Committee roster is 1 of 5, not a full delegation picture",
       detail: "Assignments are listed only for Mejia. Mullock, Bennett, and Hamawy are unassigned members-elect and Booker's assignments are not restated, so committee-level comparisons across the delegation cannot be drawn yet.",
       arithmetic: "1/5 = 20% of the named roster has assignments listed, shown with numerator and denominator.",
-      status: "Needs review", evidence: ["LL-EV-000008", "LL-EV-000009", "LL-EV-000010"] }
+      status: "Needs review", evidence: ["LL-EV-000008", "LL-EV-000009", "LL-EV-000010"] },
+    { id: "LL-CON-008", title: "Frozen snapshot vs. updated OpenSecrets article figures",
+      detail: "This snapshot froze Realtors $57.44M and Chamber $53.18M (Q1-Q3 2026) on December 28, 2026. The exact OpenSecrets article linked on LL-EV-000001 has since been updated and may show different year-to-date figures. The frozen figures are not silently changed; a deliberate re-verification against LDA filings is required before any figure moves.",
+      status: "Needs review", evidence: ["LL-EV-000001", "LL-EV-000003", "LL-EV-000004"] }
   ];
 }
 
@@ -1118,15 +1180,31 @@ function entityProfile(id) {
 function compareEntities(aId, bId) {
   var a = entityProfile(aId), b = entityProfile(bId);
   if (!a || !b) return null;
-  var bothAmounts = a.amountM !== null && b.amountM !== null;
-  var result = { a: a, b: b, same: aId === bId, comparable: bothAmounts && aId !== bId,
-                 amountDiffM: bothAmounts ? Math.abs(a.amountM - b.amountM) : null,
-                 largerId: bothAmounts && a.amountM !== b.amountM ? (a.amountM > b.amountM ? aId : bId) : null,
+  function laneOf(p) { return p.kind === "politician" ? "politician" : "lobbying-spender"; }
+  var sameLane = laneOf(a) === laneOf(b);
+  var aMissing = !(typeof a.amountM === "number" && isFinite(a.amountM));
+  var bMissing = !(typeof b.amountM === "number" && isFinite(b.amountM));
+  var missingAmount = aMissing || bMissing;
+  var zeroAmount = (!aMissing && a.amountM === 0) || (!bMissing && b.amountM === 0);
+  var bothAmounts = !missingAmount;
+  /* Comparable only when: two different entities, same lane, both amounts
+     loaded and finite. Zero is a loaded amount, not a missing one; a
+     difference against zero is arithmetic, but no share is calculated
+     from a zero denominator. Cross-lane and missing-amount pairs get no
+     difference and no ranking. */
+  var comparable = bothAmounts && sameLane && aId !== bId;
+  var result = { a: a, b: b, same: aId === bId, sameLane: sameLane,
+                 missingAmount: missingAmount, zeroAmount: zeroAmount,
+                 comparable: comparable,
+                 amountDiffM: comparable ? Math.abs(a.amountM - b.amountM) : null,
+                 largerId: comparable && a.amountM !== b.amountM ? (a.amountM > b.amountM ? aId : bId) : null,
                  note: "" };
   if (result.same) result.note = "Same entity selected twice; pick a second entity to compare.";
-  else if (bothAmounts) result.note = "Both amounts are federal lobbying, Q1-Q3 2026, so the difference is a like-for-like subtraction.";
-  else if (a.kind === "politician" && b.kind === "politician") result.note = "Neither politician has contribution amounts loaded, so no money comparison is drawn; compare status, committees, and evidence completeness instead.";
-  else result.note = "A lobbying total and a politician's donor file are different lanes with different periods; they are shown side by side, not ranked against each other.";
+  else if (!sameLane) result.note = "Cross-lane comparison: a lobbying total and a politician's donor file are different lanes with different periods. They are shown side by side only - no difference is calculated and neither is ranked against the other.";
+  else if (missingAmount && a.kind === "politician") result.note = "Missing amounts: neither politician has contribution amounts loaded, so no money comparison is drawn; compare status, committees, and evidence completeness instead.";
+  else if (missingAmount) result.note = "Missing amount: at least one side has no amount loaded, so no difference is calculated. A missing amount is empty, never treated as zero.";
+  else if (zeroAmount) result.note = "Both amounts are federal lobbying, Q1-Q3 2026. One amount is zero, which is a loaded amount, not a missing one; the difference is shown, and no share is calculated from a zero denominator.";
+  else result.note = "Both amounts are federal lobbying, Q1-Q3 2026, so the difference is a like-for-like subtraction.";
   return result;
 }
 
@@ -1137,9 +1215,12 @@ var HEADLINE_SUMMARY = "Lobby Lens: federal lobbying Jan-Sep 2026 ~$4.1B (OpenSe
 
 globalThis.LobbyLens = {
   EVIDENCE_STATES: EVIDENCE_STATES, LOADED_SCOPE: LOADED_SCOPE, ENTITIES: ENTITIES,
-  escapeHtml: escapeHtml, calculateShare: calculateShare, perDay: perDay,
+  DATASET_VERSION: DATASET_VERSION, SOURCES: SOURCES,
+  escapeHtml: escapeHtml, safeSourceUrl: safeSourceUrl, calculateShare: calculateShare, perDay: perDay,
   rosterPercent: rosterPercent, graderVerdict: graderVerdict, copyText: copyText,
   addToWatchlist: addToWatchlist, parseWatchlist: parseWatchlist,
+  isValidWatchlistName: isValidWatchlistName, WATCHLIST_MAX_ITEMS: WATCHLIST_MAX_ITEMS,
+  WATCHLIST_MAX_NAME_LENGTH: WATCHLIST_MAX_NAME_LENGTH,
   createAnalystState: createAnalystState, analyzeQuery: analyzeQuery,
   HEADLINE_SUMMARY: HEADLINE_SUMMARY,
   EVIDENCE_TRAIL: EVIDENCE_TRAIL, evidenceById: evidenceById, validateEvidenceTrail: validateEvidenceTrail,
@@ -1170,7 +1251,7 @@ if (typeof document !== "undefined" && document.getElementById("analyst-form")) 
     html += "<h3>Sources</h3>";
     if (r.sourceLinks.length) {
       html += "<ul>" + r.sourceLinks.map(function (s) {
-        return "<li><a href=\"" + escapeHtml(s.url) + "\">" + escapeHtml(s.label) + "</a></li>";
+        return "<li><a href=\"" + escapeHtml(safeSourceUrl(s.url)) + "\" rel=\"noopener noreferrer\">" + escapeHtml(s.label) + "</a></li>";
       }).join("") + "</ul>";
     } else { html += "<p>None matched.</p>"; }
     html += "</div>";
@@ -1240,7 +1321,10 @@ if (typeof document !== "undefined" && document.getElementById("analyst-form")) 
     var before = watchlist.length;
     watchlist = addToWatchlist(watchlist, name);
     if (watchlist.length === before) {
-      renderWatchlist(name.trim() ? name.trim() + " is already on your watchlist." : "Type a name first.");
+      renderWatchlist(!name.trim() ? "Type a name first."
+        : !isValidWatchlistName(name) ? "That name was not added: use letters, numbers, spaces, and . , ' ( ) - only, up to 80 characters."
+        : before >= WATCHLIST_MAX_ITEMS ? "Your watchlist is full (50 names). Remove one before adding another."
+        : name.trim() + " is already on your watchlist.");
       return;
     }
     var saved = saveWatchlist();
@@ -1286,6 +1370,7 @@ if (typeof document !== "undefined" && document.getElementById("analyst-form")) 
       "<h3 tabindex=\"-1\" id=\"evidence-detail-h\">" + escapeHtml(rec.id) + " — " + escapeHtml(rec.title) + "</h3>" +
       "<p>" + statePill(rec.status) + "</p><dl>" +
       "<dt>Source</dt><dd>" + escapeHtml(rec.source) + "</dd>" +
+      "<dt>Exact source link</dt><dd><a href=\"" + escapeHtml(safeSourceUrl(rec.sourceUrl)) + "\" rel=\"noopener noreferrer\">" + escapeHtml(rec.sourceLabel) + "</a></dd>" +
       "<dt>Filing / reporting period</dt><dd>" + escapeHtml(rec.period) + "</dd>" +
       "<dt>Summary</dt><dd>" + escapeHtml(rec.summary) + "</dd>" +
       "<dt>Calculation</dt><dd>" + escapeHtml(rec.calculation) + "</dd>" +

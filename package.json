@@ -1,16 +1,17 @@
 {
   "name": "lobby-lens",
-  "version": "0.3.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "Who pays politicians? Evidence Chains and a rules-based investigative analyst over a static 2024 OpenSecrets + FEC snapshot, with optional on-device AI behind explicit opt-in. Receipts and limits printed beside every answer.",
+  "description": "Lobby Lens \u2014 who pays to influence public policy, with the evidence shown for every claim. Money moves power. Lobby Lens proves where it moved.",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "bench": "node scripts/bench.mjs",
     "eval": "node scripts/eval.mjs",
     "analysis": "node scripts/analysis.mjs",
     "eval:chains": "node scripts/eval-chains.mjs",
-    "refresh": "node scripts/refresh.mjs"
+    "refresh": "node scripts/refresh.mjs",
+    "refresh:dry-run": "node scripts/refresh.mjs --dry-run"
   },
   "engines": {
     "node": ">=20"
@@ -31,5 +32,23 @@
   ],
   "bugs": {
     "url": "https://github.com/c00mbs/lobby-lens/issues"
+  },
+  "lobbyLens": {
+    "coverage": {
+      "fec": "through 2026-11-23; next period empty until 2027-01-31",
+      "federalLobbyingLda": "2026 Q1-Q3 (Jan-Sep 2026); Q4 empty until 2027-01-20",
+      "njElec": "2025 live; 2024 revised, labeled as baseline where shown"
+    },
+    "dataset": "LL-2026Q3-20261228.1",
+    "datasetKind": "manual snapshot",
+    "evidence": "qualitative evidence states; no percentage confidence scores",
+    "refresh": {
+      "fec": "manual, labeled",
+      "lda": "producer candidate; validation required, fail-closed",
+      "njElec": "manual, labeled",
+      "opensecrets": "manual, labeled"
+    },
+    "release": "v1.2",
+    "watchlist": "saved names only; no live alerts"
   }
 }
